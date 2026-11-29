@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-11-29T07:41:19+00:00",
+  "updated_at": "2026-11-29T09:45:43+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -19902,7 +19902,7 @@
       },
       "caption": "Quiz time 🧩 What does this return? Comment A, B, C or D before the reveal 👇",
       "source": "gemini",
-      "status": "queued",
+      "status": "published",
       "storyboard": [
         {
           "type": "hook",
@@ -19939,7 +19939,9 @@
         "abstract question mark",
         "dark desk setup"
       ],
-      "created_at": "2026-11-29T05:09:29+00:00"
+      "created_at": "2026-11-29T05:09:29+00:00",
+      "published_at": "2026-11-29T09:42:39+00:00",
+      "updated_at": "2026-11-29T09:42:39+00:00"
     },
     {
       "id": "quiz-pythonstringmult",
@@ -19956,7 +19958,7 @@
       },
       "caption": "Quiz time 🧩 What does this print? Comment A, B, C or D before the reveal 👇",
       "source": "gemini",
-      "status": "queued",
+      "status": "published",
       "storyboard": [
         {
           "type": "hook",
@@ -19993,7 +19995,29 @@
         "abstract question mark",
         "dark desk setup"
       ],
-      "created_at": "2026-11-29T05:09:29+00:00"
+      "created_at": "2026-11-29T05:09:29+00:00",
+      "error": null,
+      "updated_at": "2026-11-29T09:45:43+00:00",
+      "style_used": {
+        "look": "hexgrid",
+        "hook": "question",
+        "captions": "mega",
+        "cta": "share",
+        "hookFont": "bebas",
+        "presenter": "kabir",
+        "camera": "breathe",
+        "grade": "contrast",
+        "overlay": "dust",
+        "burst": "sparks",
+        "music": "pad"
+      },
+      "day": 26,
+      "video_path": "output/quiz-pythonstringmult/reel.mp4",
+      "rendered_at": "2026-11-29T09:45:09+00:00",
+      "published_at": "2026-11-29T09:45:43+00:00",
+      "ig_media_id": "18069455612791247",
+      "permalink": "https://www.instagram.com/reel/DgUidVMKylR/",
+      "container_id": "18106673579176838"
     },
     {
       "id": "hiring-2026-11-29",
