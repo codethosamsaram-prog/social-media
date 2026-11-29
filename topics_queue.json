@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-11-29T09:45:43+00:00",
+  "updated_at": "2026-11-29T16:34:17+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -11389,7 +11389,7 @@
       ],
       "created_at": "2026-11-13T08:03:34+00:00",
       "error": null,
-      "updated_at": "2026-11-28T19:07:39+00:00",
+      "updated_at": "2026-11-29T16:34:17+00:00",
       "attempts": 4,
       "style_used": {
         "look": "blueprint",
@@ -11407,7 +11407,7 @@
       "day": 23,
       "video_path": "output/dsa-climbingstairs/reel.mp4",
       "rendered_at": "2026-11-26T16:29:28+00:00",
-      "published_at": "2026-11-28T19:07:39+00:00",
+      "published_at": "2026-11-29T16:34:17+00:00",
       "ig_media_id": "17979130647178059",
       "permalink": "https://www.instagram.com/reel/DgNiV2KACVP/",
       "container_id": "18105889082176838"
@@ -20132,6 +20132,114 @@
       "ig_media_id": "18143920915617375",
       "permalink": "https://www.instagram.com/reel/DgUUOLhgGFj/",
       "container_id": "18106653638176838"
+    },
+    {
+      "id": "quiz-jstypequirk",
+      "topic": "Javascript Trick Quiz - What does this return? console.log(typeof NaN);",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "JAVASCRIPT TRICK QUIZ",
+      "script": "What does this JavaScript code return? Comment your answer. Three, two, one. The answer is A. number. In JavaScript, Not a Number is actually classified under the number data type.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=js_type_quirk",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "console.log(typeof NaN);"
+      },
+      "caption": "Quiz time 🧩 What does this return? Comment A, B, C or D before the reveal 👇",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Most developers get this wrong.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this JavaScript code return? Comment your answer. Three, two, one. The answer is A. number. In JavaScript, Not a Number is actually classified under the number data type.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this return?",
+            "code": "console.log(typeof NaN);",
+            "options": [
+              "number",
+              "NaN",
+              "undefined",
+              "object"
+            ],
+            "correct": 0
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-11-29T15:45:43+00:00"
+    },
+    {
+      "id": "quiz-pythonboollist",
+      "topic": "Python Trap Quiz - What does this print? print(bool([]))",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "PYTHON TRAP QUIZ",
+      "script": "What does this Python code print? Comment your answer. Three, two, one. The answer is B. False. Empty collections like lists, strings, and tuples are always evaluated as falsy in Python.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=python_bool_list",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "print(bool([]))"
+      },
+      "caption": "Quiz time 🧩 What does this print? Comment A, B, C or D before the reveal 👇",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Most developers get this wrong.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this Python code print? Comment your answer. Three, two, one. The answer is B. False. Empty collections like lists, strings, and tuples are always evaluated as falsy in Python.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this print?",
+            "code": "print(bool([]))",
+            "options": [
+              "True",
+              "False",
+              "Error",
+              "None"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-11-29T15:45:43+00:00"
     }
   ],
   "removed": [
