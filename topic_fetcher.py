@@ -851,6 +851,9 @@ Rules:
 - Simple, friendly English that a college student understands on the first listen. Short sentences.
 - Narration is spoken by a voice: write numbers and symbols as words ("O of n", "minus one").
 - Every "hook" is exactly 3 words, uppercase. "steps"/"simple"/"answer" rows are [emoji, title (max 24 chars), detail (max 36 chars)].
+- Also give "hook_lines": 3 DIFFERENT spoken opening lines (max 12 words each) for the reel. Each one names a
+  specific thing (a company, a number, a tool, a real consequence) and makes the viewer feel what they lose by not
+  knowing it. No greetings, no "stop scrolling", no "in this video", no questions without a concrete detail.
 - Must be factually correct. {extra}
 - Do NOT repeat any of these: {used}
 Return only the JSON array."""
@@ -873,6 +876,28 @@ def _library_candidates(category: str) -> list[dict[str, Any]]:
     return [build(e) for e in entries if not (check and check(e))]
 
 
+def _pick_hook_line(e: dict[str, Any], category: str, log: Log) -> None:
+    """ig-reel hookscore: keep the strongest of Gemini's "hook_lines" as the spoken opening (best effort)."""
+    options = [str(h).strip() for h in e.pop("hook_lines", None) or [] if str(h).strip()]
+    current = e["narration"].get("hook") if category == "dsa" and isinstance(e.get("narration"), dict) else e.get("hook_line")
+    if current:
+        options.append(str(current))
+    if not options:
+        return
+    try:
+        import igtools
+        scored = sorted(((igtools.hook_score(o)[0], o) for o in options), reverse=True)
+    except Exception as exc:  # noqa: BLE001
+        log(f"hookscore unavailable ({exc!r}); keeping the first opening")
+        scored = [(0.0, options[0])]
+    best = scored[0][1]
+    if category == "dsa" and isinstance(e.get("narration"), dict):
+        e["narration"]["hook"] = best
+    else:
+        e["hook_line"] = best
+    log(f"Gemini {category}: opening {scored[0][0]:.0f}/100 picked from {len(options)}: {best!r}")
+
+
 def _gemini_entries(client: httpx.Client, category: str, count: int, log: Log) -> list[dict[str, Any]]:
     """Untrusted model output: each entry must pass the library's own checks and validate_item before use."""
     import content_library as cl
@@ -891,6 +916,7 @@ def _gemini_entries(client: httpx.Client, category: str, count: int, log: Log) -
         try:
             seed = e.get("key") or e.get("title") or e.get("topic") or e.get("question")
             e["key"] = re.sub(r"[^a-z0-9]+", "_", str(seed).lower()).strip("_")[:30]
+            _pick_hook_line(e, category, log)
             problem = check(e) if check else None
             if problem:
                 log(f"Gemini {category}: dropped '{e['key']}': {problem}")

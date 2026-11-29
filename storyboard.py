@@ -514,7 +514,9 @@ def repo_storyboard(item: dict[str, Any], handle: str) -> list[Scene]:
     how = repo.get("how") or []
     cases = repo.get("use_cases") or []
     scenes = [
-        hook_scene(item, narr.get("hook") or "This GitHub repo is blowing up right now.", "GITHUB TRENDING"),
+        hook_scene(item, narr.get("hook") or (
+            f"{_stars_spoken(int(repo['stars_today']))} developers starred {spoken_name} today. Here's why."
+            if repo.get("stars_today") else "This GitHub repo is blowing up right now."), "GITHUB TRENDING"),
         Scene("repo_intro", intro, {"owner": owner, "name": name, "description": desc, "stars": stars,
                                     "language": repo.get("language"),
                                     "badge": f"+{repo['stars_today']:,} stars today" if repo.get("stars_today") else "Trending on GitHub"},

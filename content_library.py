@@ -646,7 +646,7 @@ def dsa_item(e: dict[str, Any], source: str = "dsa_library") -> dict[str, Any]:
         "keyword": "LEETCODE", "keyword_spoken": "leetcode", "category": "dsa",
         "hook": e["hook"], "script": n["how"], "link": e["link"],
         "code": {"language": "python", "filename": e["func"].split("_")[0] + ".py", "snippet": e["snippet"]},
-        "caption": f"LeetCode {e['number']}: {e['title']} 🧠 Save this for your next interview",
+        "caption": f"LeetCode {e['number']}: {e['title']} 🧠 the {e['pattern']} pattern, explained in under 30 seconds",
         "source": source, "status": "queued", "dsa": {"library": e["key"]},
         "storyboard": [
             {"type": "hook", "narration": n["hook"], "kicker": "LEETCODE TRICK"},
@@ -668,7 +668,7 @@ def interview_item(e: dict[str, Any], source: str = "interview_library") -> dict
         "id": f"intv-{e['key']}".replace("_", "")[:40],
         "topic": e["topic"], "keyword": e["keyword"], "category": "interview",
         "hook": e["hook"], "script": e["simple_say"], "link": e["link"],
-        "caption": f"{e['topic']} 🎯 Save it before your interview",
+        "caption": f"{e['topic']} 🎯 explained simply, with the exact lines to say in an interview",
         "source": source, "status": "queued",
         "storyboard": [
             {"type": "hook", "narration": e["hook_line"], "kicker": "INTERVIEW QUESTION"},
@@ -689,7 +689,7 @@ def quiz_item(e: dict[str, Any], source: str = "quiz_library") -> dict[str, Any]
         "keyword": "QUIZ", "category": "quiz", "hook": e["hook"], "script": spoken,
         "link": f"https://www.instagram.com/code_tho_samsaram/?quiz={e['key']}",
         "code": {"language": "python", "filename": "quiz.py", "snippet": e.get("code") or e["question"]},
-        "caption": f"Quiz time 🧩 {e['question']} Comment A, B, C or D before the reveal 👇",
+        "caption": f"Quiz time 🧩 {e['question']}",
         "source": source, "status": "queued",
         "storyboard": [
             {"type": "hook", "narration": e["hook_line"], "kicker": "QUICK QUIZ"},

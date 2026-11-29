@@ -683,6 +683,7 @@ def render_topic(item: dict[str, Any], log: Log = print) -> Path:
         fetch_logos(item["hiring"]["companies"], public, f"renders/{item['id']}", log)
 
     scenes = sb.build(item, settings.account_handle)
+    polish_narration(scenes, log)
     scenes, voice_clips, bounds = voice_scenes(scenes, sb.length_window(item), workdir, log)
     total = sum(s.duration for s in scenes)
 
@@ -802,24 +803,42 @@ def wait_for_container(client: httpx.Client, container: str, log: Log) -> None:
         time.sleep(10)
 
 
+def polish_narration(scenes: list[Any], log: Log) -> None:
+    """ig-human pass on every spoken line (em dashes, invisible chars, slop phrases) before TTS,
+    then log the ig-reel hook score of the opening line. Logged only: it never blocks a post."""
+    try:
+        import igtools
+        for s in scenes:
+            s.narration, changes = igtools.polish(s.narration, spoken=True)
+            if changes:
+                log(f"Humanized {s.type}: {', '.join(changes)}")
+        if scenes and scenes[0].type == "hook":
+            opening = re.split(r"\s+Day \d+\.", scenes[0].narration)[0]
+            score, verdict, flags = igtools.hook_score(opening)
+            log(f"Hook score {score} {verdict}: {opening!r}" + (f" | {'; '.join(flags)}" if flags else ""))
+    except Exception as e:  # a writing check must never cost a post
+        log(f"igtools skipped: {e}")
+
+
 def build_caption(item: dict[str, Any]) -> str:
+    """One ask per caption (ig-caption: two asks is the same as none); the first line fits the 125-char feed window."""
     day = item.get("day") or day_number()
+    topic = item.get("caption") or item["topic"]
+    # Items queued before 2026-11-29 carry a second ask in their caption text; the ask below is the only one.
+    topic = re.sub(r"\s*(?:Save (?:this|it) (?:for your next|before your) interview|"
+                   r"Comment A, B, C or D before the reveal)\s*👇?\s*$", "", topic).strip()
+    try:
+        import igtools
+        topic, _ = igtools.polish(topic)
+    except Exception:
+        pass
+    every_day = f"A DSA trick, an interview concept and a quiz here every day: @{settings.account_handle}"
     if item["category"] == "quiz":
-        return (
-            f"Day {day} 🗓️ | {item.get('caption') or item['topic']}\n\n"
-            f"🧠 No cheating: answer before the reveal, then check the comments.\n"
-            f"➕ Follow @{settings.account_handle} for a DSA trick, an interview concept and a quiz every day.\n"
-            f"📤 Send this to a friend who'd get it wrong.\n\n"
-            + " ".join(item["hashtags"][:5])
-        )
-    thing = "links" if item.get("links") else {"dsa": "code", "interview": "notes"}.get(item["category"], "link")
-    return (
-        f"Day {day} 🗓️ | {item.get('caption') or item['topic']}\n\n"
-        f"💬 Comment \"{item['keyword']}\" and I'll DM you the {thing} instantly.\n"
-        f"❤️ Like + ➕ follow @{settings.account_handle} for daily DSA, interview prep and quizzes.\n"
-        f"📤 Send this to a dev friend who needs it.\n\n"
-        + " ".join(item["hashtags"][:5])
-    )
+        ask = "Comment your answer (A, B, C or D) before the reveal. No cheating."
+    else:
+        thing = "links" if item.get("links") else {"dsa": "code", "interview": "notes"}.get(item["category"], "link")
+        ask = f"Comment \"{item['keyword']}\" and I'll DM you the {thing}."
+    return f"Day {day} 🗓️ | {topic}\n\n{ask}\n\n{every_day}\n\n" + " ".join(item["hashtags"][:5])
 
 
 def hold_for_slot(log: Log) -> None:

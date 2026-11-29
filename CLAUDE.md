@@ -13,6 +13,7 @@ Faceless Instagram Reels engine for the **@code_tho_samsaram** account. Niche (s
 | `storyboard.py` | Turns a queue item into narrated, timed scenes per category (DSA traces run the real algorithm). |
 | `auto_pipeline.py` | Render orchestrator: storyboard → edge-tts → Whisper → sound design → Remotion. Also the Meta publisher. |
 | `check_token.py` | Can the stored token still publish, and when does it run out? Runs before each render and daily in `token-check.yml`. |
+| `igtools/` | Writing checks vendored from instagram-agent-skill (MIT, stdlib only): `polish()` (ig-human: em dashes, invisible chars, slop phrases; `KEEP_WORDS` keeps real tech words) runs on every narration line before TTS and on the caption topic; `hook_score()` (ig-reel) logs the opening's score and picks the best of Gemini's 3 `hook_lines`; `caption_report()` (ig-caption) lints. Never blocks a post. The full 13 skills live in `.claude/skills/ig-*` (local only); voice profile in `~/.claude/instagram/voice.md`. |
 | `hiring.py` | Daily "hiring in India" reel: top 3 companies by fresh India engineering openings, from public Greenhouse/Lever/Ashby boards. |
 | `.github/workflows/reel.yml` | Wakes every 15 minutes; posts only when `slot_gate.py` says today is behind. |
 | `slot_gate.py` | The 6 slots, IST: 08 dsa, 11 interview, 13 hiring, 15 quiz, 18 dsa, 21 interview. Compares what is due with what is on Instagram, so missed runs fix themselves, and picks the first due category still short today. `auto_pipeline.next_for` falls back through `FALLBACK` when a category's queue is empty. |
@@ -65,6 +66,7 @@ Runtime folders (git-ignore them): `.env`, `data/` (webhook state), `output/` (r
 - **Day N** badge at the top and "Day N" in the caption; Day 1 = `DAY_ONE` (2026-11-04, IST). No progress bar at the bottom (user asked to remove it).
 - **Styles** (`storyboard.pick_style`): weighted-random per axis (look, hook, captions, cta, hookFont, presenter), never repeating the previous reel's choice, weighted by `learned_weights` from Insights (`engagement_score`: likes + 3·comments + 4·shares + 3·saves per view). Chosen style is saved as `style_used`; `style` on an item pins axes. Hiring reels always use the `triple` (follow/like/comment) ending.
 - **Exactly 5 hashtags.** `validate_item` pads or truncates.
+- **One ask per caption** (`build_caption`): the keyword DM (or A/B/C/D for quizzes) only, plus a plain daily-content line. No "save this" or "send to a friend" second asks.
 - **Voice:** `en-US-AndrewNeural` at `+4%`, pitch `+6Hz` (user asked twice for less bass). Max speed-up `+22%`. `voice_eq`: high-pass at 170 Hz, chest cut under 380 Hz, highs lifted; all music under 220 Hz is removed, music level 0.36. The CTA scene says "Comment {keyword_spoken} and I'll DM you the link."
 - **edge-tts throttling:** bursts get empty streams (`NoAudioReceived`). TTS runs 2 at a time with exponential-backoff retries; keep it that way.
 - **Remotion** occasionally loses its temp audio-mixing dir on Windows; `render_remotion` retries once.
