@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-11-28T19:07:39+00:00",
+  "updated_at": "2026-11-29T05:13:42+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -18430,7 +18430,26 @@
         "programmer thinking",
         "whiteboard meeting"
       ],
-      "created_at": "2026-11-25T11:31:21+00:00"
+      "created_at": "2026-11-25T11:31:21+00:00",
+      "error": "Video upload -> 400: {\"debug_info\":{\"retriable\":false,\"type\":\"ProcessingFailedError\",\"message\":\"Request processing failed\"}}",
+      "updated_at": "2026-11-29T05:13:42+00:00",
+      "style_used": {
+        "look": "ember",
+        "hook": "news",
+        "captions": "pop",
+        "cta": "share",
+        "hookFont": "oswald",
+        "presenter": "kabir",
+        "camera": "breathe",
+        "grade": "faded",
+        "overlay": "dust",
+        "burst": "rays",
+        "music": "pad"
+      },
+      "day": 26,
+      "video_path": "output/intv-apigateway/reel.mp4",
+      "rendered_at": "2026-11-29T05:13:09+00:00",
+      "attempts": 1
     },
     {
       "id": "hiring-2026-11-25",
@@ -19863,6 +19882,114 @@
       "ig_media_id": "17974069986076759",
       "permalink": "https://www.instagram.com/reel/DgR0v5GQp85/",
       "container_id": "18106383959176838"
+    },
+    {
+      "id": "quiz-jstypearray",
+      "topic": "Javascript Weird Trap - What does this return? console.log(typeof []);",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "JAVASCRIPT WEIRD TRAP",
+      "script": "What does this JavaScript code return? Comment your answer. Three, two, one. The answer is B. object. Arrays in JavaScript are actually a special type of object under the hood.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=js_type_array",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "console.log(typeof []);"
+      },
+      "caption": "Quiz time 🧩 What does this return? Comment A, B, C or D before the reveal 👇",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "This shocks web developers.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this JavaScript code return? Comment your answer. Three, two, one. The answer is B. object. Arrays in JavaScript are actually a special type of object under the hood.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this return?",
+            "code": "console.log(typeof []);",
+            "options": [
+              "array",
+              "object",
+              "undefined",
+              "list"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-11-29T05:09:29+00:00"
+    },
+    {
+      "id": "quiz-pythonstringmult",
+      "topic": "Python Output Quiz - What does this print? print(type(range(5)));",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "PYTHON OUTPUT QUIZ",
+      "script": "What does this Python code print? Comment your answer. Three, two, one. The answer is C. range. In Python three, range is its own immutable sequence type, not a list.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=python_string_mult",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "print(type(range(5)));"
+      },
+      "caption": "Quiz time 🧩 What does this print? Comment A, B, C or D before the reveal 👇",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Check your Python basics.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this Python code print? Comment your answer. Three, two, one. The answer is C. range. In Python three, range is its own immutable sequence type, not a list.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this print?",
+            "code": "print(type(range(5)));",
+            "options": [
+              "list",
+              "tuple",
+              "range",
+              "int"
+            ],
+            "correct": 2
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-11-29T05:09:29+00:00"
     }
   ],
   "removed": [
