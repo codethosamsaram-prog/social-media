@@ -1,6 +1,6 @@
 name: reel-pipeline
 
-# 6 posts a day (IST): 2 DSA, 2 interview concepts, 1 quiz, 1 "hiring in India" reel. Slots are in slot_gate.py.
+# 5 posts a day (IST): DSA, hiring in India, quiz, placement prep, interview concept. Slots are in slot_gate.py.
 # This wakes every 15 minutes and posts only if today is behind, so a late or dropped GitHub schedule
 # or a failed run is made up by the next tick. A tick with nothing to do ends in seconds.
 # Runs start up to 30 minutes before a slot and hold the post until the slot time.
@@ -14,7 +14,7 @@ on:
         description: "Queue item id (blank = next queued)"
         required: false
       kind:
-        description: "dsa, interview, quiz, hiring, or dev (= any)"
+        description: "dsa, interview, quiz, placement, hiring, or dev (= any)"
         required: false
         default: "dev"
       dry_run:

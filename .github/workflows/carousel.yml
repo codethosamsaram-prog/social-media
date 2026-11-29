@@ -1,0 +1,91 @@
+name: weekly-carousel
+
+# Sunday 12:00 IST: a "save this" cheat-sheet carousel built from the week's own reels (carousel.py).
+# Images are committed to carousels/<date>/ first, because Meta fetches carousel images by public URL
+# (raw.githubusercontent.com at the pinned commit). posted.json in that folder stops a second post.
+on:
+  schedule:
+    - cron: "30 6 * * 0"      # 12:00 IST Sunday
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = render and upload the images as an artifact only: post nothing, commit nothing"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: weekly-carousel
+
+jobs:
+  carousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+      INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          pip install -q httpx pillow python-dotenv
+          mkdir -p assets/fonts
+          curl -fsSL -o assets/fonts/Anton-Regular.ttf \
+            https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf || echo "Anton not fetched: falling back to DejaVu"
+
+      - name: Render
+        id: render
+        run: python carousel.py --render
+
+      - uses: actions/upload-artifact@v4
+        if: steps.render.outputs.rendered == 'true'
+        with:
+          name: carousel-${{ github.run_id }}
+          path: carousels/
+          retention-days: 7
+
+      - name: Commit images
+        id: commit
+        if: steps.render.outputs.rendered == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "reel-bot"
+          git config user.email "reel-bot@users.noreply.github.com"
+          git add carousels
+          git commit -m "chore(carousel): weekly cheat-sheet images"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash && git push; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      - name: Publish
+        if: steps.commit.outputs.sha != ''
+        run: |
+          sleep 20   # let raw.githubusercontent.com serve the new commit
+          python carousel.py --publish --sha "${{ steps.commit.outputs.sha }}"
+
+      - name: Record the post
+        if: steps.commit.outputs.sha != ''
+        run: |
+          git add carousels
+          git diff --cached --quiet || git commit -m "chore(carousel): posted"
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase --autostash && git push && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
+
+      - name: Alert on failure
+        if: failure() && github.event.inputs.dry_run != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/alert-issue.sh "Weekly carousel failed" "The Sunday carousel did not post. The log shows why; it can be re-run by hand."

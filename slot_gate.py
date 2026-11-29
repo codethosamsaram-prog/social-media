@@ -17,7 +17,7 @@ from config import settings
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 # The daily mix (user's request 2026-11-11): 2 DSA, 2 interview concepts, 1 quiz, 1 hiring. No trending repos:
 # those only post when a category's queue is empty (auto_pipeline.next_for falls back).
-SLOTS = ((8, "dsa"), (11, "interview"), (13, "hiring"), (15, "quiz"), (18, "dsa"), (21, "interview"))
+SLOTS = ((8, "dsa"), (13, "hiring"), (15, "quiz"), (18, "placement"), (21, "interview"))
 # Start this early so a late GitHub run still makes its slot. auto_pipeline holds the post until the slot time.
 LEAD = dt.timedelta(minutes=30)
 

@@ -1,6 +1,6 @@
 """Evergreen reel library: DSA patterns, interview concepts explained simply, and quick quizzes.
 
-The daily schedule (slot_gate.SLOTS) asks for 2 DSA + 2 interview + 1 quiz + 1 hiring reel. Trending repos
+The daily schedule (slot_gate.SLOTS) asks for 1 DSA + 1 hiring + 1 quiz + 1 placement + 1 interview reel. Trending repos
 only fill in when this library and the Gemini top-up are both empty.
 
 Every DSA entry carries tests; `check_dsa` runs them, so a snippet that doesn't work never reaches a reel.
@@ -576,6 +576,95 @@ QUIZ_LIBRARY: list[dict[str, Any]] = [
      "why": "True, False. Double equals compares the values. Is checks whether they are the very same object."},
 ]
 
+# ---------------------------------------------------------------------------
+# Placement prep (quiz format): aptitude + output questions in the STYLE of mass-recruiter tests (TCS NQT, Infosys,
+# Wipro, Accenture, Cognizant, Capgemini, HCL). Original questions, never claimed to be real past papers.
+# `solve` is a Python expression that must evaluate to options[correct] (check_placement runs it in an isolated
+# subprocess), so a wrong answer can never be posted. `say` keeps "three" and "answer" out, like quizzes.
+# ---------------------------------------------------------------------------
+
+PLACEMENT_LIBRARY: list[dict[str, Any]] = [
+    {"key": "tcs_train_pole", "company": "TCS NQT", "hook": "TCS STYLE APTITUDE",
+     "hook_line": "A 150 metre train question that costs freshers easy TCS marks.",
+     "question": "A 150 m train crosses a pole in 10 seconds. Its speed in km/h?",
+     "say": "A train crosses a pole. Find its speed in kilometres per hour.",
+     "options": ["45", "54", "60", "15"], "correct": 1, "solve": "150/10*18/5",
+     "why": "Fifty four. Fifteen metres per second, times eighteen by five, gives fifty four kilometres per hour."},
+    {"key": "infosys_age_ratio", "company": "Infosys", "hook": "INFOSYS STYLE APTITUDE",
+     "hook_line": "Age ratio questions eat two minutes. This trick takes twenty seconds.",
+     "question": "Ages of A and B are in the ratio 4:5. After 5 years it becomes 5:6. A's age now?",
+     "say": "Two ages, one ratio now and another after five years. How old is A today?",
+     "options": ["15", "20", "25", "30"], "correct": 1,
+     "solve": "next(4*x for x in range(1, 100) if 6*(4*x + 5) == 5*(5*x + 5))",
+     "why": "Twenty. Cross multiply: six times four x plus five equals five times five x plus five, so x is five."},
+    {"key": "wipro_work_together", "company": "Wipro", "hook": "WIPRO STYLE APTITUDE",
+     "hook_line": "Time and work: the one formula Wipro style tests keep repeating.",
+     "question": "A finishes a job in 12 days, B in 18 days. Working together, how many days?",
+     "say": "A and B work together on one job. How many days do they need?",
+     "options": ["6", "7.2", "7.5", "15"], "correct": 1, "solve": "1/(1/12 + 1/18)",
+     "why": "Seven point two. Multiply the days and divide by their sum: two hundred sixteen by thirty."},
+    {"key": "accenture_profit_pct", "company": "Accenture", "hook": "ACCENTURE STYLE APTITUDE",
+     "hook_line": "Bought for 800 rupees, sold for 920. Most people get the percent wrong.",
+     "question": "An item bought for ₹800 is sold for ₹920. Profit percent?",
+     "say": "Bought for eight hundred rupees, sold for nine hundred twenty. What is the profit percent?",
+     "options": ["12", "15", "18", "20"], "correct": 1, "solve": "(920 - 800) / 800 * 100",
+     "why": "Fifteen. Profit is one hundred twenty on a cost of eight hundred. Always divide by the cost price."},
+    {"key": "cognizant_simple_interest", "company": "Cognizant", "hook": "COGNIZANT STYLE APTITUDE",
+     "hook_line": "Simple interest in five seconds, the way Cognizant style tests want it.",
+     "question": "Simple interest on ₹5000 at 8% per year for 2 years?",
+     "say": "Five thousand rupees at eight percent for two years. Find the simple interest.",
+     "options": ["800", "400", "832", "1000"], "correct": 0, "solve": "5000 * 8 * 2 / 100",
+     "why": "Eight hundred. P into R into T by one hundred. Eight thirty two would be compound interest."},
+    {"key": "capgemini_number_series", "company": "Capgemini", "hook": "CAPGEMINI STYLE SERIES",
+     "hook_line": "2, 6, 12, 20, 30. Capgemini style tests love this pattern.",
+     "question": "Find the next number: 2, 6, 12, 20, 30, ?",
+     "say": "Find the next number in this series.",
+     "options": ["40", "42", "44", "36"], "correct": 1, "solve": "6 * 7",
+     "why": "Forty two. Each term is n times n plus one, and the next one is six times seven."},
+    {"key": "tcs_set_placement", "company": "TCS NQT", "hook": "TCS STYLE CODING",
+     "hook_line": "One line of Python, and half the room picks nine.",
+     "question": "What does this print?", "code": 'print(len(set("placement")))',
+     "say": "What does this Python code print?",
+     "options": ["9", "8", "7", "6"], "correct": 1, "solve": 'len(set("placement"))',
+     "why": "Eight. A set keeps unique letters only, and placement repeats the letter e."},
+    {"key": "infosys_clock_angle", "company": "Infosys", "hook": "INFOSYS STYLE REASONING",
+     "hook_line": "The clock angle formula that saves you a full minute in Infosys style tests.",
+     "question": "Angle between the hour and minute hands at 3:30?",
+     "say": "Find the angle between the clock hands at this time.",
+     "options": ["75", "90", "60", "82.5"], "correct": 0, "solve": "abs(30*3 - 5.5*30)",
+     "why": "Seventy five degrees. Thirty times hours minus five point five times minutes."},
+    {"key": "wipro_up_down_percent", "company": "Wipro", "hook": "WIPRO STYLE TRAP",
+     "hook_line": "Plus 20 percent, then minus 20 percent. It is not zero.",
+     "question": "A price rises 20%, then falls 20%. Net change?",
+     "say": "A price goes up twenty percent, then down twenty percent. What is the net change?",
+     "options": ["0%", "-4%", "+4%", "-2%"], "correct": 1, "solve": "round((1.2 * 0.8 - 1) * 100, 2)",
+     "why": "Minus four percent. The fall is taken on the bigger price, so you lose more than you gained."},
+    {"key": "hcl_average_speed", "company": "HCL", "hook": "HCL STYLE APTITUDE",
+     "hook_line": "60 there, 40 back. The average speed is not 50.",
+     "question": "You go at 60 km/h and return the same way at 40 km/h. Average speed?",
+     "say": "Sixty kilometres per hour going, forty coming back. What is the average speed?",
+     "options": ["50", "48", "45", "52"], "correct": 1, "solve": "2 * 60 * 40 / (60 + 40)",
+     "why": "Forty eight. For the same distance, use two x y by x plus y, not the simple average."},
+    {"key": "tcs_floor_mod", "company": "TCS NQT", "hook": "TCS STYLE OUTPUT",
+     "hook_line": "Two operators every TCS style coding round assumes you know.",
+     "question": "What does this print?", "code": "print(10 // 3, 10 % 3)",
+     "say": "Floor division and modulo. What does this print?",
+     "options": ["3 1", "3.33 1", "3 0", "1 3"], "correct": 0, "solve": 'f"{10 // 3} {10 % 3}"',
+     "why": "Three one. Double slash drops the decimal, and percent gives the remainder."},
+    {"key": "cognizant_two_coins", "company": "Cognizant", "hook": "COGNIZANT STYLE PROBABILITY",
+     "hook_line": "Two coins, at least one head. Most freshers say one half.",
+     "question": "Two coins are tossed. Probability of at least one head?",
+     "say": "Toss two coins. What is the chance of getting at least one head?",
+     "options": ["1/2", "3/4", "1/4", "2/3"], "correct": 1, "solve": "1 - (1/2) ** 2",
+     "why": "Three by four. Only tails tails has no head, that is one out of four, so the rest is the probability."},
+    {"key": "accenture_average_first_n", "company": "Accenture", "hook": "ACCENTURE STYLE SHORTCUT",
+     "hook_line": "Average of 1 to 10 in two seconds, no adding needed.",
+     "question": "Average of the first 10 natural numbers?",
+     "say": "What is the average of the first ten natural numbers?",
+     "options": ["5", "5.5", "6", "10"], "correct": 1, "solve": "sum(range(1, 11)) / 10",
+     "why": "Five point five. The average of one to n is n plus one by two."},
+]
+
 LETTERS = "ABCD"
 
 
@@ -626,6 +715,56 @@ def check_quiz(entry: dict[str, Any]) -> str | None:
         return "spoken question must not contain 'three' or 'answer' (they time the countdown and the reveal)"
     if len(entry.get("options") or []) != 4 or entry.get("correct") not in range(4):
         return "needs 4 options and a correct index 0-3"
+    return None
+
+
+_SOLVE_RUNNER = """
+import json, sys
+SAFE = {"abs": abs, "round": round, "sum": sum, "range": range, "len": len, "set": set, "next": next,
+        "min": min, "max": max, "str": str, "int": int, "float": float}
+print(json.dumps(str(eval(sys.stdin.read(), {"__builtins__": SAFE}))))
+"""
+
+
+def _as_number(v: Any) -> float | None:
+    t = str(v).strip().replace("%", "").replace("₹", "").replace(",", "").lstrip("+")
+    try:
+        if "/" in t:
+            a, b = t.split("/", 1)
+            return float(a) / float(b)
+        return float(t)
+    except (ValueError, ZeroDivisionError):
+        return None
+
+
+def check_placement(entry: dict[str, Any]) -> str | None:
+    """Quiz rules plus a machine check: `solve` must evaluate to options[correct] and to no other option.
+    Runs in a separate isolated Python with a tiny builtins whitelist (Gemini output is untrusted)."""
+    problem = check_quiz(entry)
+    if problem:
+        return problem
+    if len(str(entry.get("hook", "")).split()) != 3:
+        return "hook must be exactly 3 words"
+    solve = str(entry.get("solve") or "").strip()
+    if not solve or "__" in solve or "import" in solve or len(solve) > 200:
+        return "needs a short plain `solve` expression"
+    env = {k: _os.environ[k] for k in ("PATH", "SYSTEMROOT") if k in _os.environ}
+    try:
+        res = _subprocess.run([_sys.executable, "-I", "-c", _SOLVE_RUNNER], input=solve, capture_output=True,
+                              text=True, timeout=5, env=env)
+    except _subprocess.TimeoutExpired:
+        return "solve timed out"
+    if res.returncode:
+        return "solve failed: " + (res.stderr.strip().splitlines() or ["?"])[-1]
+    got = _json.loads(res.stdout.strip())
+
+    def same(opt: Any) -> bool:
+        a, b = _as_number(opt), _as_number(got)
+        return abs(a - b) < 1e-6 if a is not None and b is not None else str(opt).strip() == got
+
+    matches = [i for i, o in enumerate(entry["options"]) if same(o)]
+    if matches != [entry["correct"]]:
+        return f"solve gives {got!r}, which matches options {matches}, not only {entry['correct']}"
     return None
 
 
@@ -699,5 +838,27 @@ def quiz_item(e: dict[str, Any], source: str = "quiz_library") -> dict[str, Any]
     }
 
 
+def placement_item(e: dict[str, Any], source: str = "placement_library") -> dict[str, Any]:
+    letter = LETTERS[e["correct"]]
+    spoken = f"{e['say']} Comment your answer. Three, two, one. The answer is {letter}. {e['why']}"
+    company = str(e.get("company") or "Placement").strip()
+    return {
+        "id": f"plc-{e['key']}".replace("_", "")[:40],
+        "topic": f"{company} style: {e['question']}",
+        "keyword": "PLACEMENT", "category": "placement", "hook": e["hook"], "script": spoken,
+        "link": f"https://www.instagram.com/code_tho_samsaram/?placement={e['key']}",
+        "code": {"language": "python", "filename": "question.py", "snippet": e.get("code") or e["question"]},
+        "caption": f"{company} style question 🎯 {e['question']}",
+        "source": source, "status": "queued", "placement": {"company": company, "library": e["key"]},
+        "storyboard": [
+            {"type": "hook", "narration": e["hook_line"], "kicker": f"{company.upper()} STYLE"},
+            {"type": "quiz", "narration": spoken, "stretchable": True,
+             "data": {"question": e["question"], "code": e.get("code", ""), "options": e["options"],
+                      "correct": e["correct"]}},
+        ],
+    }
+
+
 BUILDERS = {"dsa": (DSA_LIBRARY, dsa_item, check_dsa), "interview": (INTERVIEW_LIBRARY, interview_item, None),
-            "quiz": (QUIZ_LIBRARY, quiz_item, check_quiz)}
+            "quiz": (QUIZ_LIBRARY, quiz_item, check_quiz),
+            "placement": (PLACEMENT_LIBRARY, placement_item, check_placement)}

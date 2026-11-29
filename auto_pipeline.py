@@ -832,8 +832,8 @@ def build_caption(item: dict[str, Any]) -> str:
         topic, _ = igtools.polish(topic)
     except Exception:
         pass
-    every_day = f"A DSA trick, an interview concept and a quiz here every day: @{settings.account_handle}"
-    if item["category"] == "quiz":
+    every_day = f"DSA, interview prep, quizzes and placement questions here every day: @{settings.account_handle}"
+    if item["category"] in ("quiz", "placement"):
         ask = "Comment your answer (A, B, C or D) before the reveal. No cheating."
     else:
         thing = "links" if item.get("links") else {"dsa": "code", "interview": "notes"}.get(item["category"], "link")
@@ -875,7 +875,7 @@ MAX_ATTEMPTS = 3
 
 
 # When a slot's category has nothing queued, take the next best thing in this order. Trending repos come last.
-FALLBACK = ("dsa", "interview", "quiz", "ai_tool", "dev_tip", "website", "repo")
+FALLBACK = ("dsa", "interview", "placement", "quiz", "ai_tool", "dev_tip", "website", "repo")
 
 
 def next_for(category: str | None) -> dict[str, Any] | None:

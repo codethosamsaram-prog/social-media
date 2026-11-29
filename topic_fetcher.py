@@ -48,6 +48,7 @@ CATEGORIES: dict[str, str] = {
     "hiring": "Hiring in India",
     "interview": "Interview Concepts",
     "quiz": "Daily Quiz",
+    "placement": "Placement Prep",
 }
 
 STATUSES = ("queued", "needs_review", "rendering", "rendered", "published", "failed")
@@ -62,6 +63,7 @@ CATEGORY_KEYWORDS: dict[str, str] = {
     "HIRING": "hiring",
     "JOBS": "hiring",
     "QUIZ": "quiz",
+    "PLACEMENT": "placement",
 }
 
 HASHTAGS: dict[str, list[str]] = {
@@ -73,6 +75,7 @@ HASHTAGS: dict[str, list[str]] = {
     "hiring": ["#hiring", "#jobsinindia", "#softwarejobs", "#bangalorejobs", "#developers"],
     "interview": ["#interviewprep", "#softwareengineer", "#systemdesign", "#placements", "#coding"],
     "quiz": ["#codingquiz", "#python", "#javascript", "#programming", "#developers"],
+    "placement": ["#placementpreparation", "#aptitude", "#tcsnqt", "#freshers", "#campusplacement"],
 }
 
 STOCK_QUERIES: dict[str, list[str]] = {
@@ -84,6 +87,7 @@ STOCK_QUERIES: dict[str, list[str]] = {
     "hiring": ["modern office india", "team meeting office", "bangalore city night"],
     "interview": ["job interview office", "programmer thinking", "whiteboard meeting"],
     "quiz": ["students thinking", "abstract question mark", "dark desk setup"],
+    "placement": ["students exam hall", "student studying laptop", "office interview"],
 }
 
 USER_AGENT = (
@@ -201,7 +205,7 @@ def topic_keys(item: dict[str, Any]) -> set[str]:
     lc = re.search(r"leetcode\.com/problems/([a-z0-9-]+)", (item.get("link") or "").lower())
     if lc:  # the same LeetCode problem is the same reel, whoever wrote it
         keys.add(f"lc:{lc.group(1)}")
-    if item.get("category") in ("quiz", "interview"):  # their titles are generic; link + topic identify them
+    if item.get("category") in ("quiz", "interview", "placement"):  # their titles are generic; link + topic identify them
         return keys
     if item.get("category") == "dsa":  # their titles share words like "O(1) space", which proves nothing
         return keys
@@ -840,7 +844,7 @@ def discover_dsa(limit: int, log: Log) -> list[dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 # Matches the daily mix in slot_gate.SLOTS: keep this many of each queued so every slot has its reel.
-EVERGREEN_TARGET = {"dsa": 4, "interview": 4, "quiz": 2}
+EVERGREEN_TARGET = {"dsa": 4, "interview": 4, "quiz": 2, "placement": 2}
 
 GEN_PROMPT = """You write scripts for an Instagram coding channel for Indian students and freshers preparing for
 software interviews. Write {count} NEW {what} as a JSON array, in exactly the same format as this example:
@@ -866,6 +870,12 @@ GEN_RULES = {
                   '"link" must be the matching English Wikipedia article URL. "keyword" is one word, 3-12 letters.'),
     "quiz": ("multiple-choice coding quizzes (Python, JavaScript, SQL, DSA facts) with one surprising correct option",
              '"say" must not contain the words three or answer. "why" starts with the correct option, then explains it in one sentence.'),
+    "placement": ("ORIGINAL aptitude, reasoning and Python output questions in the style of Indian mass-recruiter "
+                  "tests (TCS NQT, Infosys, Wipro, Accenture, Cognizant, Capgemini, HCL), each solvable in 30 seconds",
+                  '"company" is one of those names; the hook is exactly 3 words like "TCS STYLE APTITUDE". Never claim '
+                  'a question was asked in a real exam. "solve" is ONE short Python expression (only abs, round, sum, '
+                  'range, len, set, next, min, max, str, int, float) whose value equals the correct option exactly. '
+                  '"say" must not contain the words three or answer. "why" starts with the correct option value, not its letter.'),
 }
 
 
@@ -984,7 +994,7 @@ def discover(limit_per_source: int = 2, log: Log = print) -> list[dict[str, Any]
 
 
 # Trending reels are only a fallback now, so keep a small reserve instead of a growing pile.
-TRENDING_RESERVE = 3
+TRENDING_RESERVE = 0  # 2026-11-29: no new trending repo/tool reels (originality)
 
 
 def discover_and_enqueue(limit_per_source: int = 2, log: Log = print) -> list[dict[str, Any]]:

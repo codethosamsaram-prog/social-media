@@ -19,11 +19,12 @@ from typing import Any, Callable
 
 # Reel length window (seconds) per category.
 LENGTHS: dict[str, tuple[float, float]] = {"dsa": (20.0, 34.0), "repo": (20.0, 34.0), "hiring": (14.0, 26.0),
-                                           "interview": (20.0, 34.0), "quiz": (16.0, 30.0)}
+                                           "interview": (20.0, 34.0), "quiz": (16.0, 30.0),
+                                           "placement": (16.0, 30.0)}
 DEFAULT_LENGTH = (8.0, 15.0)
 
 ACCENTS = {"hiring": "#ff9933", "dsa": "#ff9e64", "repo": "#36f9f6", "ai_tool": "#ff7edb", "dev_tip": "#7aa2f7", "website": "#9ece6a",
-           "interview": "#7ee787", "quiz": "#ffd166"}
+           "interview": "#7ee787", "quiz": "#ffd166", "placement": "#4cc9f0"}
 
 # Caption centre line per scene type (None hides captions: the scene's own text carries it).
 CAPTION_Y: dict[str, int | None] = {
@@ -439,7 +440,7 @@ QUIZ_CTAS = [
 
 
 def cta_scene(item: dict[str, Any], handle: str) -> Scene:
-    if item["category"] == "quiz":
+    if item["category"] in ("quiz", "placement"):
         line = QUIZ_CTAS[sum(map(ord, item["id"])) % len(QUIZ_CTAS)]
         return Scene("cta", line, {"keyword": item["keyword"], "thing": "answer", "handle": handle,
                                    "series": (item.get("_style") or {}).get("series")}, transition="zoom")
@@ -592,6 +593,7 @@ OPENING_FOLLOW = {
     "dsa": ("Imagine you get this question in your interview.", "CAN YOU SOLVE IT?"),
     "interview": ("Here it is, explained simply.", "ASKED IN INTERVIEWS"),
     "quiz": ("Let's see if you get it right.", "QUICK QUIZ"),
+    "placement": ("Placement season question. Beat the timer.", "PLACEMENT PREP"),
 }
 
 
@@ -918,7 +920,8 @@ AXES: dict[str, list[str]] = {
 BASE_WEIGHT: dict[tuple[str, str], float] = {}
 SERIES_NAMES = {"dsa": "O(1) TRICKS", "repo": "GITHUB GEMS", "ai_tool": "AI DEV TOOLS", "dev_tip": "DEV TIPS",
                 "website": "DEV WEBSITES", "hiring": "HIRING IN INDIA",
-                "interview": "INTERVIEW IN 30s", "quiz": "DAILY QUIZ"}
+                "interview": "INTERVIEW IN 30s", "quiz": "DAILY QUIZ",
+                "placement": "PLACEMENT PREP"}
 FORCED: dict[str, dict[str, str]] = {"hiring": {"cta": "triple"}}
 
 
