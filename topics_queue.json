@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-11-30T08:50:45+00:00",
+  "updated_at": "2026-11-30T10:52:25+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -11389,7 +11389,7 @@
       ],
       "created_at": "2026-11-13T08:03:34+00:00",
       "error": null,
-      "updated_at": "2026-11-29T19:07:46+00:00",
+      "updated_at": "2026-11-30T10:52:25+00:00",
       "attempts": 4,
       "style_used": {
         "look": "blueprint",
@@ -11407,7 +11407,7 @@
       "day": 23,
       "video_path": "output/dsa-climbingstairs/reel.mp4",
       "rendered_at": "2026-11-26T16:29:28+00:00",
-      "published_at": "2026-11-29T19:07:46+00:00",
+      "published_at": "2026-11-30T10:52:25+00:00",
       "ig_media_id": "17979130647178059",
       "permalink": "https://www.instagram.com/reel/DgNiV2KACVP/",
       "container_id": "18105889082176838"
@@ -20148,7 +20148,7 @@
       },
       "caption": "Quiz time 🧩 What does this return? Comment A, B, C or D before the reveal 👇",
       "source": "gemini",
-      "status": "queued",
+      "status": "published",
       "storyboard": [
         {
           "type": "hook",
@@ -20185,7 +20185,9 @@
         "abstract question mark",
         "dark desk setup"
       ],
-      "created_at": "2026-11-29T15:45:43+00:00"
+      "created_at": "2026-11-29T15:45:43+00:00",
+      "published_at": "2026-11-30T10:05:46+00:00",
+      "updated_at": "2026-11-30T10:05:46+00:00"
     },
     {
       "id": "quiz-pythonboollist",
@@ -20202,7 +20204,7 @@
       },
       "caption": "Quiz time 🧩 What does this print? Comment A, B, C or D before the reveal 👇",
       "source": "gemini",
-      "status": "queued",
+      "status": "published",
       "storyboard": [
         {
           "type": "hook",
@@ -20239,7 +20241,9 @@
         "abstract question mark",
         "dark desk setup"
       ],
-      "created_at": "2026-11-29T15:45:43+00:00"
+      "created_at": "2026-11-29T15:45:43+00:00",
+      "published_at": "2026-11-30T10:05:46+00:00",
+      "updated_at": "2026-11-30T10:05:46+00:00"
     },
     {
       "id": "hiring-2026-11-30",
@@ -20351,6 +20355,302 @@
       "ig_media_id": "18118432283144777",
       "permalink": "https://www.instagram.com/reel/DgXA9s9PWsI/",
       "container_id": "18106907252176838"
+    },
+    {
+      "id": "intv-cdnexplained",
+      "topic": "Content Delivery Network explained simply",
+      "keyword": "NETWORK",
+      "category": "interview",
+      "hook": "HOW CDNS WORK",
+      "script": "Think of Swiggy Instamart. Instead of shipping every milk packet from a distant factory, they keep popular items in small neighborhood dark stores. You get your order in ten minutes. A content delivery network does the exact same thing with website data.",
+      "link": "https://en.wikipedia.org/wiki/Content_delivery_network",
+      "caption": "Content Delivery Network explained simply 🎯 explained simply, with the exact lines to say in an interview",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Serving ten million users from one Mumbai server crashes your entire startup.",
+          "kicker": "INTERVIEW QUESTION"
+        },
+        {
+          "type": "how",
+          "narration": "Think of Swiggy Instamart. Instead of shipping every milk packet from a distant factory, they keep popular items in small neighborhood dark stores. You get your order in ten minutes. A content delivery network does the exact same thing with website data.",
+          "kicker": "IN SIMPLE WORDS",
+          "stretchable": true,
+          "data": {
+            "title": "THINK OF INSTAMART",
+            "steps": [
+              {
+                "icon": "🏬",
+                "title": "Central warehouse",
+                "detail": "stored far away in another city"
+              },
+              {
+                "icon": "🛵",
+                "title": "Dark store nearby",
+                "detail": "keeps popular items ten minutes away"
+              },
+              {
+                "icon": "⚡",
+                "title": "Instant delivery",
+                "detail": "no waiting for the central godown"
+              }
+            ]
+          }
+        },
+        {
+          "type": "use_cases",
+          "narration": "In the interview, say this. A content delivery network is a distributed group of edge servers that cache static files close to users. It reduces latency by cutting network travel time and protects the origin server from crashing during huge traffic spikes.",
+          "kicker": "IN THE INTERVIEW",
+          "stretchable": true,
+          "data": {
+            "title": "SAY THIS",
+            "cards": [
+              {
+                "icon": "🌍",
+                "title": "Edge servers globally",
+                "detail": "caches static assets near users"
+              },
+              {
+                "icon": "⏱️",
+                "title": "Reduces latency",
+                "detail": "quicker round trip time for data"
+              },
+              {
+                "icon": "🛡️",
+                "title": "Protects origin server",
+                "detail": "absorbs massive traffic spikes"
+              }
+            ]
+          }
+        }
+      ],
+      "hashtags": [
+        "#interviewprep",
+        "#softwareengineer",
+        "#systemdesign",
+        "#placements",
+        "#coding"
+      ],
+      "code": {
+        "language": "text",
+        "filename": "snippet.txt",
+        "snippet": "Content Delivery Network explained simply"
+      },
+      "keyword_spoken": "network",
+      "stock_queries": [
+        "job interview office",
+        "programmer thinking",
+        "whiteboard meeting"
+      ],
+      "created_at": "2026-11-30T10:05:45+00:00"
+    },
+    {
+      "id": "intv-databasesharding",
+      "topic": "Database Sharding explained simply",
+      "keyword": "SHARDING",
+      "category": "interview",
+      "hook": "DATABASE SHARDING EXPLAINED",
+      "script": "Think of a big Indian wedding. If five hundred guests line up at one single buffet counter, everything slows down. So the caterer sets up separate counters for chaat, rotis, and desserts. Database sharding does this by splitting massive data tables across multiple smaller servers.",
+      "link": "https://en.wikipedia.org/wiki/Shard_(database_architecture)",
+      "caption": "Database Sharding explained simply 🎯 explained simply, with the exact lines to say in an interview",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Swiggy handles twenty thousand orders per minute using database sharding.",
+          "kicker": "INTERVIEW QUESTION"
+        },
+        {
+          "type": "how",
+          "narration": "Think of a big Indian wedding. If five hundred guests line up at one single buffet counter, everything slows down. So the caterer sets up separate counters for chaat, rotis, and desserts. Database sharding does this by splitting massive data tables across multiple smaller servers.",
+          "kicker": "IN SIMPLE WORDS",
+          "stretchable": true,
+          "data": {
+            "title": "THINK OF WEDDING BUFFET",
+            "steps": [
+              {
+                "icon": "🍲",
+                "title": "Single food counter",
+                "detail": "five hundred guests stuck in line"
+              },
+              {
+                "icon": "🍛",
+                "title": "Split counters",
+                "detail": "counters split by chaat and roti"
+              },
+              {
+                "icon": "🚀",
+                "title": "Parallel lines",
+                "detail": "everyone served five times faster"
+              }
+            ]
+          }
+        },
+        {
+          "type": "use_cases",
+          "narration": "In the interview, say this. Database sharding is horizontal partitioning where rows of a large table are split across multiple database servers. A shard key decides which server holds each row, allowing you to scale writes and reads horizontally.",
+          "kicker": "IN THE INTERVIEW",
+          "stretchable": true,
+          "data": {
+            "title": "SAY THIS",
+            "cards": [
+              {
+                "icon": "🗂️",
+                "title": "Horizontal partitioning",
+                "detail": "rows split across separate boxes"
+              },
+              {
+                "icon": "🔑",
+                "title": "Shard key routing",
+                "detail": "hash routes queries to exact box"
+              },
+              {
+                "icon": "📈",
+                "title": "Unlimited scaling",
+                "detail": "read and write loads spread out"
+              }
+            ]
+          }
+        }
+      ],
+      "hashtags": [
+        "#interviewprep",
+        "#softwareengineer",
+        "#systemdesign",
+        "#placements",
+        "#coding"
+      ],
+      "code": {
+        "language": "text",
+        "filename": "snippet.txt",
+        "snippet": "Database Sharding explained simply"
+      },
+      "keyword_spoken": "sharding",
+      "stock_queries": [
+        "job interview office",
+        "programmer thinking",
+        "whiteboard meeting"
+      ],
+      "created_at": "2026-11-30T10:05:45+00:00"
+    },
+    {
+      "id": "plc-tcstrainpole",
+      "topic": "TCS NQT style: A 150 m train crosses a pole in 10 seconds. Its speed in km/h?",
+      "keyword": "PLACEMENT",
+      "category": "placement",
+      "hook": "TCS STYLE APTITUDE",
+      "script": "A train crosses a pole. Find its speed in kilometres per hour. Comment your answer. Three, two, one. The answer is B. Fifty four. Fifteen metres per second, times eighteen by five, gives fifty four kilometres per hour.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?placement=tcs_train_pole",
+      "code": {
+        "language": "python",
+        "filename": "question.py",
+        "snippet": "A 150 m train crosses a pole in 10 seconds. Its speed in km/h?"
+      },
+      "caption": "TCS NQT style question 🎯 A 150 m train crosses a pole in 10 seconds. Its speed in km/h?",
+      "source": "placement_library",
+      "status": "queued",
+      "placement": {
+        "company": "TCS NQT",
+        "library": "tcs_train_pole"
+      },
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "A 150 metre train question that costs freshers easy TCS marks.",
+          "kicker": "TCS NQT STYLE"
+        },
+        {
+          "type": "quiz",
+          "narration": "A train crosses a pole. Find its speed in kilometres per hour. Comment your answer. Three, two, one. The answer is B. Fifty four. Fifteen metres per second, times eighteen by five, gives fifty four kilometres per hour.",
+          "stretchable": true,
+          "data": {
+            "question": "A 150 m train crosses a pole in 10 seconds. Its speed in km/h?",
+            "code": "",
+            "options": [
+              "45",
+              "54",
+              "60",
+              "15"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#placementpreparation",
+        "#aptitude",
+        "#tcsnqt",
+        "#freshers",
+        "#campusplacement"
+      ],
+      "keyword_spoken": "placement",
+      "stock_queries": [
+        "students exam hall",
+        "student studying laptop",
+        "office interview"
+      ],
+      "created_at": "2026-11-30T10:05:46+00:00"
+    },
+    {
+      "id": "plc-infosysageratio",
+      "topic": "Infosys style: Ages of A and B are in the ratio 4:5. After 5 years it becomes 5:6. A's age now?",
+      "keyword": "PLACEMENT",
+      "category": "placement",
+      "hook": "INFOSYS STYLE APTITUDE",
+      "script": "Two ages, one ratio now and another after five years. How old is A today? Comment your answer. Three, two, one. The answer is B. Twenty. Cross multiply: six times four x plus five equals five times five x plus five, so x is five.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?placement=infosys_age_ratio",
+      "code": {
+        "language": "python",
+        "filename": "question.py",
+        "snippet": "Ages of A and B are in the ratio 4:5. After 5 years it becomes 5:6. A's age now?"
+      },
+      "caption": "Infosys style question 🎯 Ages of A and B are in the ratio 4:5. After 5 years it becomes 5:6. A's age now?",
+      "source": "placement_library",
+      "status": "queued",
+      "placement": {
+        "company": "Infosys",
+        "library": "infosys_age_ratio"
+      },
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Age ratio questions eat two minutes. This trick takes twenty seconds.",
+          "kicker": "INFOSYS STYLE"
+        },
+        {
+          "type": "quiz",
+          "narration": "Two ages, one ratio now and another after five years. How old is A today? Comment your answer. Three, two, one. The answer is B. Twenty. Cross multiply: six times four x plus five equals five times five x plus five, so x is five.",
+          "stretchable": true,
+          "data": {
+            "question": "Ages of A and B are in the ratio 4:5. After 5 years it becomes 5:6. A's age now?",
+            "code": "",
+            "options": [
+              "15",
+              "20",
+              "25",
+              "30"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#placementpreparation",
+        "#aptitude",
+        "#tcsnqt",
+        "#freshers",
+        "#campusplacement"
+      ],
+      "keyword_spoken": "placement",
+      "stock_queries": [
+        "students exam hall",
+        "student studying laptop",
+        "office interview"
+      ],
+      "created_at": "2026-11-30T10:05:46+00:00"
     }
   ],
   "removed": [
