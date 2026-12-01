@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-11-30T15:36:07+00:00",
+  "updated_at": "2026-12-01T04:47:00+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -11389,7 +11389,7 @@
       ],
       "created_at": "2026-11-13T08:03:34+00:00",
       "error": null,
-      "updated_at": "2026-11-30T10:52:25+00:00",
+      "updated_at": "2026-12-01T04:47:00+00:00",
       "attempts": 4,
       "style_used": {
         "look": "blueprint",
@@ -11407,7 +11407,7 @@
       "day": 23,
       "video_path": "output/dsa-climbingstairs/reel.mp4",
       "rendered_at": "2026-11-26T16:29:28+00:00",
-      "published_at": "2026-11-30T10:52:25+00:00",
+      "published_at": "2026-12-01T04:47:00+00:00",
       "ig_media_id": "17979130647178059",
       "permalink": "https://www.instagram.com/reel/DgNiV2KACVP/",
       "container_id": "18105889082176838"
@@ -20673,6 +20673,172 @@
         "office interview"
       ],
       "created_at": "2026-11-30T10:05:46+00:00"
+    },
+    {
+      "id": "quiz-pybooleanindex",
+      "topic": "Python Output Quiz - What does this print? print(True + True + False);",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "PYTHON OUTPUT QUIZ",
+      "script": "What does this Python code print? Comment your answer. Three, two, one. The answer is C. Two. Python treats booleans as integers where True equals one and False equals zero.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=py_boolean_index",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "print(True + True + False);"
+      },
+      "caption": "Quiz time 🧩 What does this print?",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Skipping this simple truth value rule costs students their dream internship stipend.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this Python code print? Comment your answer. Three, two, one. The answer is C. Two. Python treats booleans as integers where True equals one and False equals zero.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this print?",
+            "code": "print(True + True + False);",
+            "options": [
+              "True",
+              "False",
+              "Two",
+              "Error"
+            ],
+            "correct": 2
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-12-01T03:59:09+00:00"
+    },
+    {
+      "id": "quiz-sqlnullcount",
+      "topic": "Sql Interview Trap - What does this return? SELECT COUNT(column_name) FROM table;",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "SQL INTERVIEW TRAP",
+      "script": "What does this SQL query return when columns have null values? Comment your answer. Three, two, one. The answer is B. Excludes nulls. The count function on a specific column only counts non null entries.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=sql_null_count",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "SELECT COUNT(column_name) FROM table;"
+      },
+      "caption": "Quiz time 🧩 What does this return?",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Your SQL round at Microsoft will fail if you misunderstand null counts.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this SQL query return when columns have null values? Comment your answer. Three, two, one. The answer is B. Excludes nulls. The count function on a specific column only counts non null entries.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this return?",
+            "code": "SELECT COUNT(column_name) FROM table;",
+            "options": [
+              "Total rows",
+              "Excludes nulls",
+              "Zero",
+              "Error"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-12-01T03:59:09+00:00"
+    },
+    {
+      "id": "plc-wiproworktogether",
+      "topic": "Wipro style: A finishes a job in 12 days, B in 18 days. Working together, how many days?",
+      "keyword": "PLACEMENT",
+      "category": "placement",
+      "hook": "WIPRO STYLE APTITUDE",
+      "script": "A and B work together on one job. How many days do they need? Comment your answer. Three, two, one. The answer is B. Seven point two. Multiply the days and divide by their sum: two hundred sixteen by thirty.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?placement=wipro_work_together",
+      "code": {
+        "language": "python",
+        "filename": "question.py",
+        "snippet": "A finishes a job in 12 days, B in 18 days. Working together, how many days?"
+      },
+      "caption": "Wipro style question 🎯 A finishes a job in 12 days, B in 18 days. Working together, how many days?",
+      "source": "placement_library",
+      "status": "queued",
+      "placement": {
+        "company": "Wipro",
+        "library": "wipro_work_together"
+      },
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Time and work: the one formula Wipro style tests keep repeating.",
+          "kicker": "WIPRO STYLE"
+        },
+        {
+          "type": "quiz",
+          "narration": "A and B work together on one job. How many days do they need? Comment your answer. Three, two, one. The answer is B. Seven point two. Multiply the days and divide by their sum: two hundred sixteen by thirty.",
+          "stretchable": true,
+          "data": {
+            "question": "A finishes a job in 12 days, B in 18 days. Working together, how many days?",
+            "code": "",
+            "options": [
+              "6",
+              "7.2",
+              "7.5",
+              "15"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#placementpreparation",
+        "#aptitude",
+        "#tcsnqt",
+        "#freshers",
+        "#campusplacement"
+      ],
+      "keyword_spoken": "placement",
+      "stock_queries": [
+        "students exam hall",
+        "student studying laptop",
+        "office interview"
+      ],
+      "created_at": "2026-12-01T03:59:09+00:00"
     }
   ],
   "removed": [
