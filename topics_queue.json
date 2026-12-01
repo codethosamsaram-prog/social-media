@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-01T12:08:26+00:00",
+  "updated_at": "2026-12-01T16:01:27+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -20631,7 +20631,7 @@
       },
       "caption": "Infosys style question 🎯 Ages of A and B are in the ratio 4:5. After 5 years it becomes 5:6. A's age now?",
       "source": "placement_library",
-      "status": "queued",
+      "status": "published",
       "placement": {
         "company": "Infosys",
         "library": "infosys_age_ratio"
@@ -20672,7 +20672,29 @@
         "student studying laptop",
         "office interview"
       ],
-      "created_at": "2026-11-30T10:05:46+00:00"
+      "created_at": "2026-11-30T10:05:46+00:00",
+      "error": null,
+      "updated_at": "2026-12-01T16:01:27+00:00",
+      "style_used": {
+        "look": "galaxy",
+        "hook": "news",
+        "captions": "gradient",
+        "cta": "series",
+        "hookFont": "bebas",
+        "presenter": "rohan",
+        "camera": "breathe",
+        "grade": "teal_orange",
+        "overlay": "sparks",
+        "burst": "sparks",
+        "music": "arp"
+      },
+      "day": 28,
+      "video_path": "output/plc-infosysageratio/reel.mp4",
+      "rendered_at": "2026-12-01T16:00:51+00:00",
+      "published_at": "2026-12-01T16:01:27+00:00",
+      "ig_media_id": "18128584120699893",
+      "permalink": "https://www.instagram.com/reel/DgaXCymhHj8/",
+      "container_id": "18107223728176838"
     },
     {
       "id": "quiz-pybooleanindex",
@@ -20956,6 +20978,114 @@
       "ig_media_id": "18113079440186416",
       "permalink": "https://www.instagram.com/reel/DgZmdR5qgKL/",
       "container_id": "18107148794176838"
+    },
+    {
+      "id": "quiz-jsarrayequality",
+      "topic": "Javascript Trick Quiz - What does this return? console.log([] == ![]);",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "JAVASCRIPT TRICK QUIZ",
+      "script": "What does this JavaScript code return in the console? Comment your answer. Three, two, one. The answer is A. True. JavaScript converts the right side to zero and the empty array on the left to zero before comparing.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=js_array_equality",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "console.log([] == ![]);"
+      },
+      "caption": "Quiz time 🧩 What does this return?",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Losing a coding round because type coercion rules caught you off guard?",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this JavaScript code return in the console? Comment your answer. Three, two, one. The answer is A. True. JavaScript converts the right side to zero and the empty array on the left to zero before comparing.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this return?",
+            "code": "console.log([] == ![]);",
+            "options": [
+              "True",
+              "False",
+              "TypeError",
+              "Undefined"
+            ],
+            "correct": 0
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-12-01T15:57:16+00:00"
+    },
+    {
+      "id": "quiz-pythonstringmultiply",
+      "topic": "Python Output Quiz - What does this print? print('5' * 3)",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "PYTHON OUTPUT QUIZ",
+      "script": "What does this Python print statement output? Comment your answer. Three, two, one. The answer is B. 555. Multiplying a string by an integer repeats that exact character instead of doing math.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=python_string_multiply",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "print('5' * 3)"
+      },
+      "caption": "Quiz time 🧩 What does this print?",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Getting rejected by Wipro because basic Python syntax tricks still trip you up?",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this Python print statement output? Comment your answer. Three, two, one. The answer is B. 555. Multiplying a string by an integer repeats that exact character instead of doing math.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this print?",
+            "code": "print('5' * 3)",
+            "options": [
+              "15",
+              "555",
+              "Error",
+              "53"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-12-01T15:57:16+00:00"
     }
   ],
   "removed": [
