@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-02T05:06:29+00:00",
+  "updated_at": "2026-12-02T09:14:34+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -21144,6 +21144,119 @@
         "office interview"
       ],
       "created_at": "2026-12-02T04:32:41+00:00"
+    },
+    {
+      "id": "hiring-2026-12-02",
+      "topic": "GitLab, Okta and MongoDB are hiring engineers in India (2026-12-02)",
+      "keyword": "HIRING",
+      "keyword_spoken": "hiring",
+      "category": "hiring",
+      "hook": "APPLY THIS WEEK",
+      "script": "GitLab, Okta and MongoDB are hiring in India right now. GitLab has 22 engineering roles open in Bengaluru and India. Okta has 73 engineering roles open in Bengaluru. MongoDB has 35 engineering roles open in Gurugram and Bengaluru.",
+      "link": "https://boards.greenhouse.io/gitlab",
+      "code": {
+        "language": "python",
+        "filename": "main.py",
+        "snippet": "GitLab, Okta and MongoDB are hiring engineers in India (2026-12-02)"
+      },
+      "stock_queries": [
+        "modern office india",
+        "team meeting office",
+        "bangalore city night"
+      ],
+      "hashtags": [
+        "#hiring",
+        "#jobsinindia",
+        "#softwarejobs",
+        "#bangalorejobs",
+        "#developers"
+      ],
+      "caption": "🚨 GitLab, Okta and MongoDB are hiring engineers in India right now.\n\n🏢 GitLab: 22 open roles (Bengaluru, India), e.g. Enterprise Applications Developer, Enterprise AI\n🏢 Okta: 73 open roles (Bengaluru), e.g. Manager, Site Reliability Engineer\n🏢 MongoDB: 35 open roles (Gurugram, Bengaluru), e.g. Solutions Architect",
+      "source": "career_boards",
+      "status": "published",
+      "created_at": "2026-12-02T09:08:34+00:00",
+      "links": [
+        {
+          "label": "GitLab",
+          "url": "https://boards.greenhouse.io/gitlab"
+        },
+        {
+          "label": "Okta",
+          "url": "https://boards.greenhouse.io/okta"
+        },
+        {
+          "label": "MongoDB",
+          "url": "https://boards.greenhouse.io/mongodb"
+        }
+      ],
+      "hiring": {
+        "companies": [
+          {
+            "name": "GitLab",
+            "domain": "gitlab.com",
+            "color": "#fc6d26",
+            "roles": 22,
+            "fresh": 1,
+            "top_role": "Enterprise Applications Developer, Enterprise AI",
+            "cities": [
+              "Bengaluru",
+              "India"
+            ],
+            "url": "https://boards.greenhouse.io/gitlab",
+            "score": 25
+          },
+          {
+            "name": "Okta",
+            "domain": "okta.com",
+            "color": "#3d6ef5",
+            "roles": 73,
+            "fresh": 8,
+            "top_role": "Manager, Site Reliability Engineer",
+            "cities": [
+              "Bengaluru"
+            ],
+            "url": "https://boards.greenhouse.io/okta",
+            "score": 54
+          },
+          {
+            "name": "MongoDB",
+            "domain": "mongodb.com",
+            "color": "#00ed64",
+            "roles": 35,
+            "fresh": 7,
+            "top_role": "Solutions Architect",
+            "cities": [
+              "Gurugram",
+              "Bengaluru"
+            ],
+            "url": "https://boards.greenhouse.io/mongodb",
+            "score": 51
+          }
+        ],
+        "checked_at": "2026-12-02T09:08:34+00:00"
+      },
+      "error": null,
+      "updated_at": "2026-12-02T09:14:34+00:00",
+      "style_used": {
+        "look": "glass",
+        "hook": "chat",
+        "captions": "underline",
+        "cta": "triple",
+        "hookFont": "oswald",
+        "presenter": "aarav",
+        "camera": "snap",
+        "grade": "faded",
+        "overlay": "dust",
+        "burst": "slash",
+        "music": "pluck"
+      },
+      "day": 29,
+      "video_path": "output/hiring-2026-12-02/reel.mp4",
+      "rendered_at": "2026-12-02T09:14:00+00:00",
+      "published_at": "2026-12-02T09:14:34+00:00",
+      "ig_media_id": "18110192839972442",
+      "permalink": "https://www.instagram.com/reel/DgcNRvoKGML/",
+      "container_id": "18107365463176838"
     }
   ],
   "removed": [
