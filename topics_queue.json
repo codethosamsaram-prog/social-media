@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-02T12:22:25+00:00",
+  "updated_at": "2026-12-02T16:05:29+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -20823,7 +20823,7 @@
       },
       "caption": "Wipro style question 🎯 A finishes a job in 12 days, B in 18 days. Working together, how many days?",
       "source": "placement_library",
-      "status": "queued",
+      "status": "published",
       "placement": {
         "company": "Wipro",
         "library": "wipro_work_together"
@@ -20864,7 +20864,29 @@
         "student studying laptop",
         "office interview"
       ],
-      "created_at": "2026-12-01T03:59:09+00:00"
+      "created_at": "2026-12-01T03:59:09+00:00",
+      "error": null,
+      "updated_at": "2026-12-02T16:05:29+00:00",
+      "style_used": {
+        "look": "ocean",
+        "hook": "news",
+        "captions": "clean",
+        "cta": "share",
+        "hookFont": "archivo",
+        "presenter": "kabir",
+        "camera": "breathe",
+        "grade": "none",
+        "overlay": "vhs",
+        "burst": "rays",
+        "music": "lofi"
+      },
+      "day": 29,
+      "video_path": "output/plc-wiproworktogether/reel.mp4",
+      "rendered_at": "2026-12-02T16:04:54+00:00",
+      "published_at": "2026-12-02T16:05:29+00:00",
+      "ig_media_id": "18170150365485205",
+      "permalink": "https://www.instagram.com/reel/Dgc8TaGqWBX/",
+      "container_id": "18107435762176838"
     },
     {
       "id": "hiring-2026-12-01",
