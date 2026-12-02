@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-01T16:01:27+00:00",
+  "updated_at": "2026-12-02T05:06:29+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -11389,7 +11389,7 @@
       ],
       "created_at": "2026-11-13T08:03:34+00:00",
       "error": null,
-      "updated_at": "2026-12-01T12:08:26+00:00",
+      "updated_at": "2026-12-02T05:06:29+00:00",
       "attempts": 4,
       "style_used": {
         "look": "blueprint",
@@ -11407,7 +11407,7 @@
       "day": 23,
       "video_path": "output/dsa-climbingstairs/reel.mp4",
       "rendered_at": "2026-11-26T16:29:28+00:00",
-      "published_at": "2026-12-01T12:08:26+00:00",
+      "published_at": "2026-12-02T05:06:29+00:00",
       "ig_media_id": "17979130647178059",
       "permalink": "https://www.instagram.com/reel/DgNiV2KACVP/",
       "container_id": "18105889082176838"
@@ -21086,6 +21086,64 @@
         "dark desk setup"
       ],
       "created_at": "2026-12-01T15:57:16+00:00"
+    },
+    {
+      "id": "plc-accentureprofitpct",
+      "topic": "Accenture style: An item bought for ₹800 is sold for ₹920. Profit percent?",
+      "keyword": "PLACEMENT",
+      "category": "placement",
+      "hook": "ACCENTURE STYLE APTITUDE",
+      "script": "Bought for eight hundred rupees, sold for nine hundred twenty. What is the profit percent? Comment your answer. Three, two, one. The answer is B. Fifteen. Profit is one hundred twenty on a cost of eight hundred. Always divide by the cost price.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?placement=accenture_profit_pct",
+      "code": {
+        "language": "python",
+        "filename": "question.py",
+        "snippet": "An item bought for ₹800 is sold for ₹920. Profit percent?"
+      },
+      "caption": "Accenture style question 🎯 An item bought for ₹800 is sold for ₹920. Profit percent?",
+      "source": "placement_library",
+      "status": "queued",
+      "placement": {
+        "company": "Accenture",
+        "library": "accenture_profit_pct"
+      },
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Bought for 800 rupees, sold for 920. Most people get the percent wrong.",
+          "kicker": "ACCENTURE STYLE"
+        },
+        {
+          "type": "quiz",
+          "narration": "Bought for eight hundred rupees, sold for nine hundred twenty. What is the profit percent? Comment your answer. Three, two, one. The answer is B. Fifteen. Profit is one hundred twenty on a cost of eight hundred. Always divide by the cost price.",
+          "stretchable": true,
+          "data": {
+            "question": "An item bought for ₹800 is sold for ₹920. Profit percent?",
+            "code": "",
+            "options": [
+              "12",
+              "15",
+              "18",
+              "20"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#placementpreparation",
+        "#aptitude",
+        "#tcsnqt",
+        "#freshers",
+        "#campusplacement"
+      ],
+      "keyword_spoken": "placement",
+      "stock_queries": [
+        "students exam hall",
+        "student studying laptop",
+        "office interview"
+      ],
+      "created_at": "2026-12-02T04:32:41+00:00"
     }
   ],
   "removed": [
