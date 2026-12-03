@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-02T16:05:29+00:00",
+  "updated_at": "2026-12-03T05:21:16+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -11389,7 +11389,7 @@
       ],
       "created_at": "2026-11-13T08:03:34+00:00",
       "error": null,
-      "updated_at": "2026-12-02T12:22:25+00:00",
+      "updated_at": "2026-12-03T05:21:16+00:00",
       "attempts": 4,
       "style_used": {
         "look": "blueprint",
@@ -11407,7 +11407,7 @@
       "day": 23,
       "video_path": "output/dsa-climbingstairs/reel.mp4",
       "rendered_at": "2026-11-26T16:29:28+00:00",
-      "published_at": "2026-12-02T12:22:25+00:00",
+      "published_at": "2026-12-03T05:21:16+00:00",
       "ig_media_id": "17979130647178059",
       "permalink": "https://www.instagram.com/reel/DgNiV2KACVP/",
       "container_id": "18105889082176838"
@@ -21283,6 +21283,172 @@
       "ig_media_id": "18110192839972442",
       "permalink": "https://www.instagram.com/reel/DgcNRvoKGML/",
       "container_id": "18107365463176838"
+    },
+    {
+      "id": "quiz-jstypecoercion",
+      "topic": "Javascript Trick Quiz - What does this return? console.log(typeof typeof 1);",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "JAVASCRIPT TRICK QUIZ",
+      "script": "What does this JavaScript code return? Comment your answer. Three, two, one. The answer is B. string. The first typeof one returns the string number, and the typeof any string is always string.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=js_type_coercion",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "console.log(typeof typeof 1);"
+      },
+      "caption": "Quiz time 🧩 What does this return?",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Failing this Google interview question costs freshers a six LPA job.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this JavaScript code return? Comment your answer. Three, two, one. The answer is B. string. The first typeof one returns the string number, and the typeof any string is always string.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this return?",
+            "code": "console.log(typeof typeof 1);",
+            "options": [
+              "number",
+              "string",
+              "undefined",
+              "object"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-12-03T04:32:37+00:00"
+    },
+    {
+      "id": "quiz-pythondictkeys",
+      "topic": "Python Trap Quiz - What does this print? print(set([True, 1, 1.0]))",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "PYTHON TRAP QUIZ",
+      "script": "What does this Python code print? Comment your answer. Three, two, one. The answer is B. {True}. In Python sets, True and one and one point zero are treated as identical values because their hash values are the same.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=python_dict_keys",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "print(set([True, 1, 1.0]))"
+      },
+      "caption": "Quiz time 🧩 What does this print?",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Losing your dream internship happens when you miss this Python detail.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this Python code print? Comment your answer. Three, two, one. The answer is B. {True}. In Python sets, True and one and one point zero are treated as identical values because their hash values are the same.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this print?",
+            "code": "print(set([True, 1, 1.0]))",
+            "options": [
+              "{True, 1, 1.0}",
+              "{True}",
+              "{1}",
+              "{True, 1}"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-12-03T04:32:37+00:00"
+    },
+    {
+      "id": "plc-cognizantsimpleinterest",
+      "topic": "Cognizant style: Simple interest on ₹5000 at 8% per year for 2 years?",
+      "keyword": "PLACEMENT",
+      "category": "placement",
+      "hook": "COGNIZANT STYLE APTITUDE",
+      "script": "Five thousand rupees at eight percent for two years. Find the simple interest. Comment your answer. Three, two, one. The answer is A. Eight hundred. P into R into T by one hundred. Eight thirty two would be compound interest.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?placement=cognizant_simple_interest",
+      "code": {
+        "language": "python",
+        "filename": "question.py",
+        "snippet": "Simple interest on ₹5000 at 8% per year for 2 years?"
+      },
+      "caption": "Cognizant style question 🎯 Simple interest on ₹5000 at 8% per year for 2 years?",
+      "source": "placement_library",
+      "status": "queued",
+      "placement": {
+        "company": "Cognizant",
+        "library": "cognizant_simple_interest"
+      },
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Simple interest in five seconds, the way Cognizant style tests want it.",
+          "kicker": "COGNIZANT STYLE"
+        },
+        {
+          "type": "quiz",
+          "narration": "Five thousand rupees at eight percent for two years. Find the simple interest. Comment your answer. Three, two, one. The answer is A. Eight hundred. P into R into T by one hundred. Eight thirty two would be compound interest.",
+          "stretchable": true,
+          "data": {
+            "question": "Simple interest on ₹5000 at 8% per year for 2 years?",
+            "code": "",
+            "options": [
+              "800",
+              "400",
+              "832",
+              "1000"
+            ],
+            "correct": 0
+          }
+        }
+      ],
+      "hashtags": [
+        "#placementpreparation",
+        "#aptitude",
+        "#tcsnqt",
+        "#freshers",
+        "#campusplacement"
+      ],
+      "keyword_spoken": "placement",
+      "stock_queries": [
+        "students exam hall",
+        "student studying laptop",
+        "office interview"
+      ],
+      "created_at": "2026-12-03T04:32:37+00:00"
     }
   ],
   "removed": [
