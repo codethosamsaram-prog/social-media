@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-03T05:21:16+00:00",
+  "updated_at": "2026-12-03T07:30:09+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -21449,6 +21449,118 @@
         "office interview"
       ],
       "created_at": "2026-12-03T04:32:37+00:00"
+    },
+    {
+      "id": "hiring-2026-12-03",
+      "topic": "CRED, Okta and MongoDB are hiring engineers in India (2026-12-03)",
+      "keyword": "HIRING",
+      "keyword_spoken": "hiring",
+      "category": "hiring",
+      "hook": "APPLY THIS WEEK",
+      "script": "CRED, Okta and MongoDB are hiring in India right now. CRED has 2 engineering roles open in Bengaluru. Okta has 72 engineering roles open in Bengaluru. MongoDB has 35 engineering roles open in Gurugram and Bengaluru.",
+      "link": "https://jobs.lever.co/cred",
+      "code": {
+        "language": "python",
+        "filename": "main.py",
+        "snippet": "CRED, Okta and MongoDB are hiring engineers in India (2026-12-03)"
+      },
+      "stock_queries": [
+        "modern office india",
+        "team meeting office",
+        "bangalore city night"
+      ],
+      "hashtags": [
+        "#hiring",
+        "#jobsinindia",
+        "#softwarejobs",
+        "#bangalorejobs",
+        "#developers"
+      ],
+      "caption": "🚨 CRED, Okta and MongoDB are hiring engineers in India right now.\n\n🏢 CRED: 2 open roles (Bengaluru), e.g. contact centre platform specialist\n🏢 Okta: 72 open roles (Bengaluru), e.g. Staff Software Engineer\n🏢 MongoDB: 35 open roles (Gurugram, Bengaluru), e.g. Solutions Architect",
+      "source": "career_boards",
+      "status": "published",
+      "created_at": "2026-12-03T07:04:31+00:00",
+      "links": [
+        {
+          "label": "CRED",
+          "url": "https://jobs.lever.co/cred"
+        },
+        {
+          "label": "Okta",
+          "url": "https://boards.greenhouse.io/okta"
+        },
+        {
+          "label": "MongoDB",
+          "url": "https://boards.greenhouse.io/mongodb"
+        }
+      ],
+      "hiring": {
+        "companies": [
+          {
+            "name": "CRED",
+            "domain": "cred.club",
+            "color": "#e5e5e5",
+            "roles": 2,
+            "fresh": 1,
+            "top_role": "contact centre platform specialist",
+            "cities": [
+              "Bengaluru"
+            ],
+            "url": "https://jobs.lever.co/cred",
+            "score": 5
+          },
+          {
+            "name": "Okta",
+            "domain": "okta.com",
+            "color": "#3d6ef5",
+            "roles": 72,
+            "fresh": 7,
+            "top_role": "Staff Software Engineer",
+            "cities": [
+              "Bengaluru"
+            ],
+            "url": "https://boards.greenhouse.io/okta",
+            "score": 51
+          },
+          {
+            "name": "MongoDB",
+            "domain": "mongodb.com",
+            "color": "#00ed64",
+            "roles": 35,
+            "fresh": 6,
+            "top_role": "Solutions Architect",
+            "cities": [
+              "Gurugram",
+              "Bengaluru"
+            ],
+            "url": "https://boards.greenhouse.io/mongodb",
+            "score": 48
+          }
+        ],
+        "checked_at": "2026-12-03T07:04:31+00:00"
+      },
+      "error": null,
+      "updated_at": "2026-12-03T07:30:09+00:00",
+      "style_used": {
+        "look": "circuit",
+        "hook": "spotlight",
+        "captions": "neon",
+        "cta": "triple",
+        "hookFont": "anton",
+        "presenter": "aarav",
+        "camera": "drift",
+        "grade": "contrast",
+        "overlay": "none",
+        "burst": "slash",
+        "music": "pad"
+      },
+      "day": 30,
+      "video_path": "output/hiring-2026-12-03/reel.mp4",
+      "rendered_at": "2026-12-03T07:07:11+00:00",
+      "published_at": "2026-12-03T07:30:09+00:00",
+      "ig_media_id": "17915971041564462",
+      "permalink": "https://www.instagram.com/reel/DgejjjrtCpA/",
+      "container_id": "18107563721176838"
     }
   ],
   "removed": [
