@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-03T10:50:00+00:00",
+  "updated_at": "2026-12-03T17:04:55+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -21128,7 +21128,7 @@
       },
       "caption": "Accenture style question 🎯 An item bought for ₹800 is sold for ₹920. Profit percent?",
       "source": "placement_library",
-      "status": "queued",
+      "status": "published",
       "placement": {
         "company": "Accenture",
         "library": "accenture_profit_pct"
@@ -21169,7 +21169,29 @@
         "student studying laptop",
         "office interview"
       ],
-      "created_at": "2026-12-02T04:32:41+00:00"
+      "created_at": "2026-12-02T04:32:41+00:00",
+      "error": null,
+      "updated_at": "2026-12-03T17:04:55+00:00",
+      "style_used": {
+        "look": "retrosun",
+        "hook": "split",
+        "captions": "underline",
+        "cta": "search",
+        "hookFont": "oswald",
+        "presenter": "rohan",
+        "camera": "handheld",
+        "grade": "warm",
+        "overlay": "leaks",
+        "burst": "rays",
+        "music": "pluck"
+      },
+      "day": 30,
+      "video_path": "output/plc-accentureprofitpct/reel.mp4",
+      "rendered_at": "2026-12-03T17:04:23+00:00",
+      "published_at": "2026-12-03T17:04:55+00:00",
+      "ig_media_id": "18479386336136115",
+      "permalink": "https://www.instagram.com/reel/Dgfn5pUhW6s/",
+      "container_id": "18107666681176838"
     },
     {
       "id": "hiring-2026-12-02",
@@ -21565,6 +21587,114 @@
       "ig_media_id": "17915971041564462",
       "permalink": "https://www.instagram.com/reel/DgejjjrtCpA/",
       "container_id": "18107563721176838"
+    },
+    {
+      "id": "quiz-pythontupledictkey",
+      "topic": "Python Trick Quiz - Can lists be dictionary keys? my_dict = {[1, 2]: \"value\"}",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "PYTHON TRICK QUIZ",
+      "script": "Can you use a list as a key in a Python dictionary? Comment your answer. Three, two, one. The answer is B. TypeError. Lists are mutable and unhashable, so Python rejects them as dictionary keys instantly.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=python_tuple_dict_key",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "my_dict = {[1, 2]: \"value\"}"
+      },
+      "caption": "Quiz time 🧩 Can lists be dictionary keys?",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Losing a software engineering internship at Infosys starts with a basic dictionary key error.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "Can you use a list as a key in a Python dictionary? Comment your answer. Three, two, one. The answer is B. TypeError. Lists are mutable and unhashable, so Python rejects them as dictionary keys instantly.",
+          "stretchable": true,
+          "data": {
+            "question": "Can lists be dictionary keys?",
+            "code": "my_dict = {[1, 2]: \"value\"}",
+            "options": [
+              "Yes",
+              "TypeError",
+              "None",
+              "False"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-12-03T17:00:49+00:00"
+    },
+    {
+      "id": "quiz-javascripttypeofnull",
+      "topic": "Javascript Weird Trap - What does this return? console.log(typeof null)",
+      "keyword": "QUIZ",
+      "category": "quiz",
+      "hook": "JAVASCRIPT WEIRD TRAP",
+      "script": "What does this JavaScript snippet return to your console? Comment your answer. Three, two, one. The answer is C. object. This is a famous historical bug in JavaScript from day one where null values are tagged as objects.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?quiz=javascript_typeof_null",
+      "code": {
+        "language": "python",
+        "filename": "quiz.py",
+        "snippet": "console.log(typeof null)"
+      },
+      "caption": "Quiz time 🧩 What does this return?",
+      "source": "gemini",
+      "status": "queued",
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Breaking your React app state occurs when you misinterpret JavaScript type checking quirks.",
+          "kicker": "QUICK QUIZ"
+        },
+        {
+          "type": "quiz",
+          "narration": "What does this JavaScript snippet return to your console? Comment your answer. Three, two, one. The answer is C. object. This is a famous historical bug in JavaScript from day one where null values are tagged as objects.",
+          "stretchable": true,
+          "data": {
+            "question": "What does this return?",
+            "code": "console.log(typeof null)",
+            "options": [
+              "null",
+              "undefined",
+              "object",
+              "number"
+            ],
+            "correct": 2
+          }
+        }
+      ],
+      "hashtags": [
+        "#codingquiz",
+        "#python",
+        "#javascript",
+        "#programming",
+        "#developers"
+      ],
+      "keyword_spoken": "quiz",
+      "stock_queries": [
+        "students thinking",
+        "abstract question mark",
+        "dark desk setup"
+      ],
+      "created_at": "2026-12-03T17:00:49+00:00"
     }
   ],
   "removed": [
