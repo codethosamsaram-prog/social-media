@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-03T07:30:09+00:00",
+  "updated_at": "2026-12-03T10:50:00+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -11389,7 +11389,7 @@
       ],
       "created_at": "2026-11-13T08:03:34+00:00",
       "error": null,
-      "updated_at": "2026-12-03T05:21:16+00:00",
+      "updated_at": "2026-12-03T10:50:00+00:00",
       "attempts": 4,
       "style_used": {
         "look": "blueprint",
@@ -11407,7 +11407,7 @@
       "day": 23,
       "video_path": "output/dsa-climbingstairs/reel.mp4",
       "rendered_at": "2026-11-26T16:29:28+00:00",
-      "published_at": "2026-12-03T05:21:16+00:00",
+      "published_at": "2026-12-03T10:50:00+00:00",
       "ig_media_id": "17979130647178059",
       "permalink": "https://www.instagram.com/reel/DgNiV2KACVP/",
       "container_id": "18105889082176838"
@@ -21299,7 +21299,7 @@
       },
       "caption": "Quiz time 🧩 What does this return?",
       "source": "gemini",
-      "status": "queued",
+      "status": "published",
       "storyboard": [
         {
           "type": "hook",
@@ -21336,7 +21336,9 @@
         "abstract question mark",
         "dark desk setup"
       ],
-      "created_at": "2026-12-03T04:32:37+00:00"
+      "created_at": "2026-12-03T04:32:37+00:00",
+      "published_at": "2026-12-03T10:01:09+00:00",
+      "updated_at": "2026-12-03T10:01:09+00:00"
     },
     {
       "id": "quiz-pythondictkeys",
@@ -21353,7 +21355,7 @@
       },
       "caption": "Quiz time 🧩 What does this print?",
       "source": "gemini",
-      "status": "queued",
+      "status": "published",
       "storyboard": [
         {
           "type": "hook",
@@ -21390,7 +21392,9 @@
         "abstract question mark",
         "dark desk setup"
       ],
-      "created_at": "2026-12-03T04:32:37+00:00"
+      "created_at": "2026-12-03T04:32:37+00:00",
+      "published_at": "2026-12-03T10:01:09+00:00",
+      "updated_at": "2026-12-03T10:01:09+00:00"
     },
     {
       "id": "plc-cognizantsimpleinterest",
