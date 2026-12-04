@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-03T17:04:55+00:00",
+  "updated_at": "2026-12-04T04:30:43+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -11389,7 +11389,7 @@
       ],
       "created_at": "2026-11-13T08:03:34+00:00",
       "error": null,
-      "updated_at": "2026-12-03T10:50:00+00:00",
+      "updated_at": "2026-12-04T04:30:43+00:00",
       "attempts": 4,
       "style_used": {
         "look": "blueprint",
@@ -11407,7 +11407,7 @@
       "day": 23,
       "video_path": "output/dsa-climbingstairs/reel.mp4",
       "rendered_at": "2026-11-26T16:29:28+00:00",
-      "published_at": "2026-12-03T10:50:00+00:00",
+      "published_at": "2026-12-04T04:30:43+00:00",
       "ig_media_id": "17979130647178059",
       "permalink": "https://www.instagram.com/reel/DgNiV2KACVP/",
       "container_id": "18105889082176838"
@@ -21695,6 +21695,189 @@
         "dark desk setup"
       ],
       "created_at": "2026-12-03T17:00:49+00:00"
+    },
+    {
+      "id": "dsa-longestconsecutive",
+      "topic": "LeetCode 128 Longest Consecutive Sequence - Hash Set Streaks",
+      "keyword": "LEETCODE",
+      "keyword_spoken": "leetcode",
+      "category": "dsa",
+      "hook": "START ONLY STREAKS",
+      "script": "Throw every number into a hash set. Only start counting if the number minus one is absent, meaning it is the true beginning of a streak. Then step forward one by one.",
+      "link": "https://leetcode.com/problems/longest-consecutive-sequence/",
+      "code": {
+        "language": "python",
+        "filename": "longest.py",
+        "snippet": "def longest_consecutive(nums):\n    num_set = set(nums)\n    longest = 0\n    for n in num_set:\n        if n - 1 not in num_set:\n            length = 1\n            while n + length in num_set:\n                length += 1\n            longest = max(longest, length)\n    return longest"
+      },
+      "caption": "LeetCode 128: Longest Consecutive Sequence 🧠 the HASH SET STREAKS pattern, explained in under 30 seconds",
+      "source": "gemini",
+      "status": "queued",
+      "dsa": {
+        "library": "longest_consecutive"
+      },
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "Failing this Amazon phone screen question costs freshers fifty LPA offers.",
+          "kicker": "LEETCODE TRICK"
+        },
+        {
+          "type": "problem",
+          "narration": "LeetCode one twenty eight. Find the length of the longest consecutive sequence of numbers.",
+          "data": {
+            "source": "LeetCode",
+            "number": 128,
+            "title": "Longest Consecutive Sequence",
+            "difficulty": "Medium",
+            "statement": "Find the length of the longest consecutive sequence of numbers in an unsorted array.",
+            "example": [
+              100,
+              4,
+              200,
+              1,
+              3,
+              2
+            ]
+          }
+        },
+        {
+          "type": "naive",
+          "narration": "Sorting makes it easy, but sorting takes O of n log n time.",
+          "kicker": "THE OBVIOUS WAY",
+          "optional": true,
+          "data": {
+            "label": "SORT THE ARRAY",
+            "items": [
+              100,
+              4,
+              200,
+              1,
+              3,
+              2
+            ],
+            "cost": "O(n log n) TIME"
+          }
+        },
+        {
+          "type": "how",
+          "narration": "Throw every number into a hash set. Only start counting if the number minus one is absent, meaning it is the true beginning of a streak. Then step forward one by one.",
+          "kicker": "THE SMART WAY",
+          "stretchable": true,
+          "data": {
+            "title": "HASH SET STREAKS",
+            "steps": [
+              {
+                "icon": "🗂️",
+                "title": "Build a hash set",
+                "detail": "instant O(1) membership check"
+              },
+              {
+                "icon": "🔍",
+                "title": "Find streak starts",
+                "detail": "if n minus 1 is not in set"
+              },
+              {
+                "icon": "📈",
+                "title": "Count upward run",
+                "detail": "increment while n + 1 exists"
+              },
+              {
+                "icon": "🏆",
+                "title": "Update maximum length",
+                "detail": "keep track of best streak"
+              }
+            ]
+          }
+        },
+        {
+          "type": "code",
+          "narration": "Each number is visited at most twice. Pure O of n time.",
+          "kicker": "LEETCODE 128",
+          "data": {
+            "title": "THE CODE",
+            "focus": [
+              4,
+              7
+            ],
+            "stamps": [
+              "O(n) TIME",
+              "O(n) SPACE"
+            ]
+          }
+        }
+      ],
+      "hashtags": [
+        "#leetcode",
+        "#dsa",
+        "#python",
+        "#coding",
+        "#programming"
+      ],
+      "stock_queries": [
+        "programmer thinking",
+        "abstract binary code",
+        "dark desk setup"
+      ],
+      "created_at": "2026-12-04T03:43:46+00:00"
+    },
+    {
+      "id": "plc-capgemininumberseries",
+      "topic": "Capgemini style: Find the next number: 2, 6, 12, 20, 30, ?",
+      "keyword": "PLACEMENT",
+      "category": "placement",
+      "hook": "CAPGEMINI STYLE SERIES",
+      "script": "Find the next number in this series. Comment your answer. Three, two, one. The answer is B. Forty two. Each term is n times n plus one, and the next one is six times seven.",
+      "link": "https://www.instagram.com/code_tho_samsaram/?placement=capgemini_number_series",
+      "code": {
+        "language": "python",
+        "filename": "question.py",
+        "snippet": "Find the next number: 2, 6, 12, 20, 30, ?"
+      },
+      "caption": "Capgemini style question 🎯 Find the next number: 2, 6, 12, 20, 30, ?",
+      "source": "placement_library",
+      "status": "queued",
+      "placement": {
+        "company": "Capgemini",
+        "library": "capgemini_number_series"
+      },
+      "storyboard": [
+        {
+          "type": "hook",
+          "narration": "2, 6, 12, 20, 30. Capgemini style tests love this pattern.",
+          "kicker": "CAPGEMINI STYLE"
+        },
+        {
+          "type": "quiz",
+          "narration": "Find the next number in this series. Comment your answer. Three, two, one. The answer is B. Forty two. Each term is n times n plus one, and the next one is six times seven.",
+          "stretchable": true,
+          "data": {
+            "question": "Find the next number: 2, 6, 12, 20, 30, ?",
+            "code": "",
+            "options": [
+              "40",
+              "42",
+              "44",
+              "36"
+            ],
+            "correct": 1
+          }
+        }
+      ],
+      "hashtags": [
+        "#placementpreparation",
+        "#aptitude",
+        "#tcsnqt",
+        "#freshers",
+        "#campusplacement"
+      ],
+      "keyword_spoken": "placement",
+      "stock_queries": [
+        "students exam hall",
+        "student studying laptop",
+        "office interview"
+      ],
+      "created_at": "2026-12-04T03:43:46+00:00"
     }
   ],
   "removed": [
