@@ -1,6 +1,6 @@
 {
   "account": "@code_tho_samsaram",
-  "updated_at": "2026-12-04T04:30:43+00:00",
+  "updated_at": "2026-12-04T07:30:08+00:00",
   "items": [
     {
       "id": "seed-01-uibuild",
@@ -21878,6 +21878,118 @@
         "office interview"
       ],
       "created_at": "2026-12-04T03:43:46+00:00"
+    },
+    {
+      "id": "hiring-2026-12-04",
+      "topic": "Sarvam AI, Meesho and Okta are hiring engineers in India (2026-12-04)",
+      "keyword": "HIRING",
+      "keyword_spoken": "hiring",
+      "category": "hiring",
+      "hook": "DEVS WANTED NOW",
+      "script": "Sarvam AI, Meesho and Okta are hiring in India right now. Sarvam AI has 23 engineering roles open in Bengaluru and Delhi. Meesho has 12 engineering roles open in Bengaluru. Okta has 74 engineering roles open in Bengaluru.",
+      "link": "https://jobs.ashbyhq.com/sarvam",
+      "code": {
+        "language": "python",
+        "filename": "main.py",
+        "snippet": "Sarvam AI, Meesho and Okta are hiring engineers in India (2026-12-04)"
+      },
+      "stock_queries": [
+        "modern office india",
+        "team meeting office",
+        "bangalore city night"
+      ],
+      "hashtags": [
+        "#hiring",
+        "#jobsinindia",
+        "#softwarejobs",
+        "#bangalorejobs",
+        "#developers"
+      ],
+      "caption": "🚨 Sarvam AI, Meesho and Okta are hiring engineers in India right now.\n\n🏢 Sarvam AI: 23 open roles (Bengaluru, Delhi), e.g. Backend Engineer - API Team\n🏢 Meesho: 12 open roles (Bengaluru), e.g. Security Engineer III - Infra Security\n🏢 Okta: 74 open roles (Bengaluru), e.g. Staff NetSuite Developer",
+      "source": "career_boards",
+      "status": "published",
+      "created_at": "2026-12-04T07:23:12+00:00",
+      "links": [
+        {
+          "label": "Sarvam AI",
+          "url": "https://jobs.ashbyhq.com/sarvam"
+        },
+        {
+          "label": "Meesho",
+          "url": "https://jobs.lever.co/meesho"
+        },
+        {
+          "label": "Okta",
+          "url": "https://boards.greenhouse.io/okta"
+        }
+      ],
+      "hiring": {
+        "companies": [
+          {
+            "name": "Sarvam AI",
+            "domain": "sarvam.ai",
+            "color": "#ff7a45",
+            "roles": 23,
+            "fresh": 3,
+            "top_role": "Backend Engineer - API Team",
+            "cities": [
+              "Bengaluru",
+              "Delhi"
+            ],
+            "url": "https://jobs.ashbyhq.com/sarvam",
+            "score": 32
+          },
+          {
+            "name": "Meesho",
+            "domain": "meesho.com",
+            "color": "#f43397",
+            "roles": 12,
+            "fresh": 0,
+            "top_role": "Security Engineer III - Infra Security",
+            "cities": [
+              "Bengaluru"
+            ],
+            "url": "https://jobs.lever.co/meesho",
+            "score": 12
+          },
+          {
+            "name": "Okta",
+            "domain": "okta.com",
+            "color": "#3d6ef5",
+            "roles": 74,
+            "fresh": 9,
+            "top_role": "Staff NetSuite Developer",
+            "cities": [
+              "Bengaluru"
+            ],
+            "url": "https://boards.greenhouse.io/okta",
+            "score": 57
+          }
+        ],
+        "checked_at": "2026-12-04T07:23:12+00:00"
+      },
+      "error": null,
+      "updated_at": "2026-12-04T07:30:08+00:00",
+      "style_used": {
+        "look": "terminal",
+        "hook": "stack",
+        "captions": "type",
+        "cta": "triple",
+        "hookFont": "archivo",
+        "presenter": "kabir",
+        "camera": "punch",
+        "grade": "vivid",
+        "overlay": "none",
+        "burst": "sparks",
+        "music": "arp"
+      },
+      "day": 31,
+      "video_path": "output/hiring-2026-12-04/reel.mp4",
+      "rendered_at": "2026-12-04T07:26:13+00:00",
+      "published_at": "2026-12-04T07:30:08+00:00",
+      "ig_media_id": "18123396616756255",
+      "permalink": "https://www.instagram.com/reel/DghKiAPpt5U/",
+      "container_id": "18107776991176838"
     }
   ],
   "removed": [
