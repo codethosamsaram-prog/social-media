@@ -1,0 +1,32 @@
+[
+  {
+    "category": "dsa",
+    "title": "LeetCode 70 Climbing Stairs",
+    "lines": [
+      "Pattern: Ways(N-1) + Ways(N-2)",
+      "Last move was 1 or 2: only two ways to arrive",
+      "ways(n) = n-1 + n-2: it's Fibonacci",
+      "Keep only two numbers: no array needed"
+    ],
+    "id": "dsa-climbingstairs"
+  },
+  {
+    "category": "placement",
+    "title": "Accenture style: An item bought for ₹800 is sold for ₹920. Profit percent?",
+    "lines": [
+      "Answer: B) 15",
+      "Fifteen. Profit is 100 twenty on a cost of 800. Always divide by the cost price."
+    ],
+    "id": "plc-accentureprofitpct"
+  },
+  {
+    "category": "quiz",
+    "title": "Quiz: What does this return?",
+    "lines": [
+      "Code: console.log(typeof typeof 1);",
+      "Answer: B) string",
+      "The first typeof one returns the string number, and the typeof any string is always string."
+    ],
+    "id": "quiz-jstypecoercion"
+  }
+]
