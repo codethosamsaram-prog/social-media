@@ -868,9 +868,10 @@ def host_video(video: Path, name: str, log: Log) -> str:
     except subprocess.CalledProcessError:
         _gh("release", "create", MEDIA_RELEASE, "--repo", repo, "--title", "Reel media", "--latest=false",
             "--notes", "Videos handed to Make.com for posting. Files older than a week are deleted.")
-    asset = video.with_name(f"{name}.mp4")
-    if asset != video:
-        shutil.copyfile(video, asset)
+    asset = video.with_name(f"{name}-web.mp4")
+    # Meta fetches by URL and wants the moov atom up front ("fast start"); a stream copy moves it, no re-encode.
+    subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(video), "-c", "copy",
+                    "-movflags", "+faststart", str(asset)], check=True)
     _gh("release", "upload", MEDIA_RELEASE, str(asset), "--repo", repo, "--clobber")
     url = f"https://github.com/{repo}/releases/download/{MEDIA_RELEASE}/{asset.name}"
     head = httpx.head(url, follow_redirects=True, timeout=60)
