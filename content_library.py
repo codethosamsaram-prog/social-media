@@ -1,6 +1,6 @@
 """Evergreen reel library: DSA patterns, interview concepts explained simply, and quick quizzes.
 
-The daily schedule (slot_gate.SLOTS) asks for 1 DSA + 1 hiring + 1 placement reel. Trending repos
+The daily schedule (slot_gate.SLOTS) asks for 1 DSA + 1 hiring + 1 interview reel. Trending repos
 only fill in when this library and the Gemini top-up are both empty.
 
 Every DSA entry carries tests; `check_dsa` runs them, so a snippet that doesn't work never reaches a reel.

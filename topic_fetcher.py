@@ -64,6 +64,7 @@ CATEGORY_KEYWORDS: dict[str, str] = {
     "JOBS": "hiring",
     "QUIZ": "quiz",
     "PLACEMENT": "placement",
+    "INTERVIEW": "interview",
 }
 
 HASHTAGS: dict[str, list[str]] = {
@@ -844,7 +845,7 @@ def discover_dsa(limit: int, log: Log) -> list[dict[str, Any]]:
 # ---------------------------------------------------------------------------
 
 # Matches the daily mix in slot_gate.SLOTS: keep this many of each queued so every slot has its reel.
-EVERGREEN_TARGET = {"dsa": 4, "interview": 4, "quiz": 2, "placement": 2}
+EVERGREEN_TARGET = {"dsa": 4, "interview": 4}  # quiz/placement have no slot now; their queued items stay as fallbacks
 
 GEN_PROMPT = """You write scripts for an Instagram coding channel for Indian students and freshers preparing for
 software interviews. Write {count} NEW {what} as a JSON array, in exactly the same format as this example:

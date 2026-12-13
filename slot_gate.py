@@ -18,7 +18,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 # 3 reels a day since 2026-12-13 (owner's choice after Meta restricted the old app for platform impact).
 # The 5-slot mix was ((8,"dsa"),(13,"hiring"),(15,"quiz"),(18,"placement"),(21,"interview")).
 # No trending repos: those only post when a category's queue is empty (auto_pipeline.next_for falls back).
-SLOTS = ((8, "dsa"), (13, "hiring"), (18, "placement"))
+SLOTS = ((8, "dsa"), (13, "hiring"), (18, "interview"))  # interview replaced placement 2026-12-13
 # Start this early so a late GitHub run still makes its slot. auto_pipeline holds the post until the slot time.
 LEAD = dt.timedelta(minutes=30)
 

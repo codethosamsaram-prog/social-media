@@ -924,6 +924,9 @@ def publish_reel(video: Path, caption: str, log: Log = print, name: str = "reel"
 
 MAX_ATTEMPTS = 3
 
+# Categories whose reels carry one keyword per topic; in Make/ManyChat mode they use one shared word.
+FIXED_KEYWORDS = {"interview": "INTERVIEW"}
+
 
 # When a slot's category has nothing queued, take the next best thing in this order. Trending repos come last.
 FALLBACK = ("dsa", "interview", "placement", "quiz", "ai_tool", "dev_tip", "website", "repo")
@@ -972,6 +975,9 @@ def process_topic(item_id: str | None = None, publish: bool = True, log: Log = p
         if problem:
             raise RuntimeError(problem)
     item = tq.validate_item(item)
+    if settings.make_webhook_url and item.get("category") in FIXED_KEYWORDS:
+        word = FIXED_KEYWORDS[item["category"]]  # ManyChat matches a fixed list of words, not one per topic
+        item = tq.update_item(item["id"], keyword=word, keyword_spoken=word.lower())
     tq.update_item(item["id"], status="rendering", error=None)
     try:
         video = render_topic(item, log)
