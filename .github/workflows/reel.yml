@@ -1,6 +1,6 @@
 name: reel-pipeline
 
-# 5 posts a day (IST): DSA, hiring in India, quiz, placement prep, interview concept. Slots are in slot_gate.py.
+# 3 posts a day (IST): DSA, hiring in India, placement prep. Slots are in slot_gate.py.
 # This wakes every 15 minutes and posts only if today is behind, so a late or dropped GitHub schedule
 # or a failed run is made up by the next tick. A tick with nothing to do ends in seconds.
 # Runs start up to 30 minutes before a slot and hold the post until the slot time.
@@ -47,6 +47,8 @@ jobs:
       GOOGLE_SEARCH_CX: ${{ secrets.GOOGLE_SEARCH_CX }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_TOKEN: ${{ github.token }}           # gh uploads each video to the reel-media release
+      MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}   # set = post through Make.com, not our own Meta app
       WHISPER_MODEL: base
     steps:
       # By default a run checks out the commit from when it was triggered. A run that waited for the

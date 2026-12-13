@@ -24,6 +24,7 @@ import asyncio
 import hashlib
 import hmac
 import importlib.util
+import html
 import json
 import os
 import re
@@ -40,7 +41,7 @@ from typing import Any, Literal
 
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
@@ -604,6 +605,21 @@ async def root() -> RedirectResponse:
 @app.get("/dashboard", include_in_schema=False)
 async def dashboard() -> FileResponse:
     return FileResponse(settings.static_dir / "dashboard.html")
+
+
+@app.get("/k/{keyword}", include_in_schema=False)
+async def keyword_link(keyword: str):
+    """ManyChat DMs this link (one fixed link per keyword); it always points at the newest matching reel."""
+    item, _ = resolve_item(keyword, None)
+    if not item:
+        raise HTTPException(404, "No reel for that keyword yet")
+    if item.get("links"):
+        rows = "".join(f'<li><a href="{html.escape(link["url"])}">{html.escape(link["label"])}</a></li>'
+                       for link in item["links"])
+        return HTMLResponse(f"<!DOCTYPE html><meta name=viewport content='width=device-width'>"
+                            f"<title>{html.escape(item['topic'])}</title><h2>{html.escape(item['topic'])}</h2>"
+                            f"<ul style='font:18px/2 sans-serif'>{rows}</ul>")
+    return RedirectResponse(item["link"], status_code=302)
 
 
 @app.get("/api/health")

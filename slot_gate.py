@@ -64,14 +64,15 @@ def queue_published(today: dt.date) -> list[dict]:
 
 
 def main() -> int:
-    problem = publish_problem()
+    problem = None if settings.make_webhook_url else publish_problem()
     if problem:
         print(problem)
         return 1
     now = dt.datetime.now(IST)
     recorded = queue_published(now.date())
     # Instagram catches a post whose queue update never got committed; the queue covers Meta being down.
-    posted = max(instagram_count(now.date()) or 0, len(recorded))
+    seen = None if settings.make_webhook_url else instagram_count(now.date())
+    posted = max(seen or 0, len(recorded))
     kind = decide(now, posted, [i.get("category") for i in recorded])
     post_at = slot_time(now, SLOTS[posted][0]).isoformat() if kind else ""
     print(f"{now:%H:%M} IST, {posted} posted today: {f'{kind} reel for {post_at}' if kind else 'on track'}")

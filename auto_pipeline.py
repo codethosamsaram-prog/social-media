@@ -850,7 +850,58 @@ def hold_for_slot(log: Log) -> None:
         time.sleep(wait)
 
 
-def publish_reel(video: Path, caption: str, log: Log = print) -> dict[str, Any]:
+MEDIA_RELEASE = "reel-media"  # public GitHub release that hosts each video for Make (and Meta) to fetch
+MEDIA_KEEP_DAYS = 7
+
+
+def _gh(*args: str) -> str:
+    return subprocess.run(["gh", *args], check=True, capture_output=True, text=True).stdout
+
+
+def host_video(video: Path, name: str, log: Log) -> str:
+    """Upload the reel as a GitHub release asset and return its public download URL."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if not repo:
+        raise RuntimeError("GITHUB_REPOSITORY is not set: Make publishing runs on GitHub Actions")
+    try:
+        _gh("release", "view", MEDIA_RELEASE, "--repo", repo)
+    except subprocess.CalledProcessError:
+        _gh("release", "create", MEDIA_RELEASE, "--repo", repo, "--title", "Reel media", "--latest=false",
+            "--notes", "Videos handed to Make.com for posting. Files older than a week are deleted.")
+    asset = video.with_name(f"{name}.mp4")
+    if asset != video:
+        shutil.copyfile(video, asset)
+    _gh("release", "upload", MEDIA_RELEASE, str(asset), "--repo", repo, "--clobber")
+    url = f"https://github.com/{repo}/releases/download/{MEDIA_RELEASE}/{asset.name}"
+    head = httpx.head(url, follow_redirects=True, timeout=60)
+    if head.status_code != 200:
+        raise RuntimeError(f"Hosted video is not reachable ({head.status_code}): {url}")
+    log(f"Video hosted at {url}")
+    try:  # tidy up; a failure here must not stop the post
+        cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=MEDIA_KEEP_DAYS)
+        for a in json.loads(_gh("release", "view", MEDIA_RELEASE, "--repo", repo, "--json", "assets"))["assets"]:
+            if dt.datetime.fromisoformat(a["createdAt"].replace("Z", "+00:00")) < cutoff:
+                _gh("release", "delete-asset", MEDIA_RELEASE, a["name"], "--repo", repo, "-y")
+    except Exception as exc:  # noqa: BLE001
+        log(f"Pruning old videos skipped: {exc}")
+    return url
+
+
+def publish_via_make(video: Path, caption: str, name: str, log: Log) -> dict[str, Any]:
+    """Hand the reel to the Make.com scenario, which posts it with Make's own Instagram connection."""
+    url = host_video(video, name, log)
+    hold_for_slot(log)  # Make posts as soon as it hears from us
+    resp = httpx.post(settings.make_webhook_url, json={"video_url": url, "caption": caption, "item_id": name,
+                                                       "share_to_feed": True}, timeout=120)
+    if resp.status_code >= 300:
+        raise RuntimeError(f"Make webhook refused the reel ({resp.status_code}): {resp.text[:200]}")
+    log(f"Handed to Make: {resp.status_code} {resp.text[:100]}")
+    return {"published_via": "make", "video_url": url}
+
+
+def publish_reel(video: Path, caption: str, log: Log = print, name: str = "reel") -> dict[str, Any]:
+    if settings.make_webhook_url:
+        return publish_via_make(video, caption, name, log)
     settings.require("instagram_access_token", "instagram_user_id")
     uid = settings.instagram_user_id
     with httpx.Client(timeout=120) as client:
@@ -907,7 +958,7 @@ def skip_already_posted(item: dict[str, Any] | None, category: str | None, log: 
 def process_topic(item_id: str | None = None, publish: bool = True, log: Log = print,
                   category: str | None = None) -> dict[str, Any] | None:
     item = tq.get_item(item_id) if item_id else next_for(category)
-    if publish and not item_id:
+    if publish and not item_id and not settings.make_webhook_url:  # Make mode has no token to read Instagram
         item = skip_already_posted(item, category, log)
     if not item:
         log("Queue is empty" if not item_id else f"No queue item '{item_id}'")
@@ -916,7 +967,7 @@ def process_topic(item_id: str | None = None, publish: bool = True, log: Log = p
         log(f"'{item['id']}' is already published ({item.get('permalink')}): not posting it again")
         return None
     # Fail before touching the item: otherwise a missing token uses up the queue without posting.
-    if publish:
+    if publish and not settings.make_webhook_url:
         problem = publish_problem()  # a dead token must not burn a render and one of the reel's attempts
         if problem:
             raise RuntimeError(problem)
@@ -927,7 +978,7 @@ def process_topic(item_id: str | None = None, publish: bool = True, log: Log = p
         rel = video.relative_to(settings.base_dir).as_posix() if video.is_relative_to(settings.base_dir) else str(video)
         item = tq.update_item(item["id"], status="rendered", video_path=rel, rendered_at=tq.now_iso())
         if publish:
-            result = publish_reel(video, build_caption(item), log)
+            result = publish_reel(video, build_caption(item), log, name=item["id"])
             item = tq.update_item(item["id"], status="published", published_at=tq.now_iso(), **result)
         return item
     except Exception as exc:
@@ -947,7 +998,7 @@ def publish_existing(item_id: str, log: Log = print) -> dict[str, Any]:
         raise RuntimeError(f"'{item_id}' is already published ({item.get('permalink')}): not posting it again")
     video = Path(item["video_path"])
     video = video if video.is_absolute() else settings.base_dir / video
-    result = publish_reel(video, build_caption(item), log)
+    result = publish_reel(video, build_caption(item), log, name=item["id"])
     return tq.update_item(item_id, status="published", published_at=tq.now_iso(), **result)
 
 

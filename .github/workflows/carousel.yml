@@ -69,7 +69,10 @@ jobs:
 
       - name: Publish
         if: steps.commit.outputs.sha != ''
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
         run: |
+          if [ -n "$MAKE_WEBHOOK_URL" ]; then echo "Posting goes through Make now: carousel publishing is paused"; exit 0; fi
           sleep 20   # let raw.githubusercontent.com serve the new commit
           python carousel.py --publish --sha "${{ steps.commit.outputs.sha }}"
 

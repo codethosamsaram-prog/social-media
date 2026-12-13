@@ -102,6 +102,7 @@ class Settings:
     public_reply_enabled: bool
     public_reply_text: str
     reply_all_comments: bool
+    make_webhook_url: str
     est_views_per_comment: int
     # --- paths -------------------------------------------------------------------
     base_dir: Path
@@ -153,6 +154,8 @@ class Settings:
             public_reply_enabled=_env_bool("PUBLIC_REPLY_ENABLED", True),
             public_reply_text=_env("PUBLIC_REPLY_TEXT", "Sent! Check your DMs 📩🔥"),
             reply_all_comments=_env_bool("REPLY_ALL_COMMENTS", False),  # off: Meta flags blanket auto-replies
+            # Set: reels go to Instagram through a Make.com scenario instead of our own Meta app.
+            make_webhook_url=_env("MAKE_WEBHOOK_URL"),
             est_views_per_comment=max(1, _env_int("EST_VIEWS_PER_COMMENT", 100)),
             base_dir=BASE_DIR,
             queue_file=queue_file,
